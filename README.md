@@ -9,6 +9,16 @@ This repository contains two standalone React + Vite prototypes: an iOS 26 Liqui
 
 The projects are currently independent Vite apps with their own `package.json` files.
 
+## Live demos
+
+The GitHub Pages workflow publishes each app below the repository site:
+
+- [iOS 26 UI Showcase](https://98cloner.github.io/new-architecture/ios-26-ui-showcase/)
+- [Flag System Lab](https://98cloner.github.io/new-architecture/new-arch-implement-flag-system/)
+- [Demo index](https://98cloner.github.io/new-architecture/)
+
+The first deployment runs when the Pages workflow is merged to `main`; later pushes to `main` publish both apps together.
+
 ## Run locally
 
 Run either app from its directory:
