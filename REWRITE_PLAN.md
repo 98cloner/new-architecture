@@ -25,6 +25,30 @@ Refactor `ios-26-ui-showcase/` into a coherent, reusable iOS 26 component system
 4. **Flags must be reversible and capability-aware.** Preserve a baseline path, report when a requested feature is unsupported, and keep high-risk experiments off by default until measured on the real showcase renderer.
 5. **Optimize from measurements, not assumptions.** Establish the baseline first; do not set performance targets based only on the benchmark renderer or uncapped FPS.
 6. **Treat performance claims as hypotheses until independently reproduced.** Research reports, benchmark summaries, and engineering notes are not evidence by themselves. Audit the raw data and methodology, re-run the claims on the real showcase renderer, and pass a blocking correctness/performance review before any UI component is migrated to or merged with the new architecture.
+7. **The flag lab is a starting point, not the solution space.** Continuously look for effective solutions it does not cover; incorporate them when they are measurable, correct, supportable, and improve real user experience.
+8. **Optimize for maintainable smoothness.** High performance must coexist with readable, modular, documented code. Prefer measured, explainable improvements over opaque micro-optimizations or unnecessary abstraction.
+
+## Ongoing optimization discovery
+
+During every phase and component slice, profile the real showcase and look for bottlenecks that the current `new-arch-implement-flag-system` flags or benchmark do not cover. Consider, where evidence supports it, React render/subscription hot paths, unnecessary state work, scheduling and input-to-frame latency, DOM layout/paint, capture and texture costs, shader/pipeline/resource lifetime, and startup or asset costs. This list is a prompt for investigation, not a mandate to add every technique.
+
+For each candidate, write down the bottleneck, hypothesis, affected path, expected user-visible benefit, complexity/risk, and a reproducible measurement. Compare it against the same baseline; test correctness, accessibility, browser support, fallback behavior, and cleanup. **If it demonstrates a repeatable improvement and passes the validation gate, adopt it even if it is absent from the existing flag system.** If it does not, record why it was rejected or leave it explicitly unverified. Do not add a flag or abstraction without a clear rollback, ownership, and maintenance reason.
+
+Measure smoothness as well as raw throughput: frame pacing and dropped frames, high-percentile frame and input-to-frame latency, long tasks, interaction responsiveness, and GPU/CPU/upload costs. Average FPS alone is not a sufficient acceptance metric.
+
+## Documentation, readability, and maintainability requirements
+
+The deliverable is a maintainable engineering ecosystem, not just a fast demo. Keep code modular, consistently named, strongly typed where practical, and free of duplicate schedulers, caches, renderer contracts, or design tokens. Optimize only profiled hot paths; explain non-obvious optimizations and their trade-offs in nearby code or an ADR. Readability is a quality requirement, not a reason to accept avoidable jank.
+
+Maintain, and update with each implementation slice:
+
+- an architecture overview covering module boundaries, render pipeline, lifecycle, and WebGPU/DOM fallback;
+- a design-system and component guide covering tokens, public APIs, accessibility, and interaction states;
+- a feature-flag catalog with defaults, capability requirements, risk, rollback, and validation status;
+- a benchmark runbook and evidence report with exact versions/configuration, workloads, metrics, raw-log location, uncertainty, and known limitations;
+- concise decision records for major alternatives and the reasons they were accepted or rejected, plus current setup, test, and troubleshooting instructions.
+
+Keep large raw datasets as build/CI artifacts rather than committing them wholesale; commit concise reproducible summaries and links to the evidence. Documentation must describe what was actually measured and shipped, not planned or assumed behavior.
 
 ## Target structure (proposed)
 
@@ -35,7 +59,13 @@ packages/perf-core/                 # shared flag registry and framework-neutral
   src/damage.ts
   src/layout-batcher.ts
   ...
+docs/
+  architecture.md
+  performance-runbook.md
+  decisions/                         # architecture decision records
 ios-26-ui-showcase/
+  COMPONENTS.md
+  DESIGN.md
   src/design/                        # semantic iOS tokens and theme
   src/components/primitives/         # shared accessible controls and surfaces
   src/components/presenters/         # menus, sheets, alerts, popovers, navigation
@@ -133,7 +163,7 @@ For each slice, migrate one component at a time; preserve its public API where p
 - **Integration tests:** runtime flag changes; renderer creation/destruction; device loss; appearance changes; resize storms; menus/sheets during animation; fallback selection when WebGPU or HTML-in-Canvas is unavailable.
 - **Visual checks:** all four screens in light/dark/tinted appearances, plus representative controls and presenters, at phone-sized and wider viewports.
 - **Browser checks:** a supported Chromium/WebGPU path and Safari/iOS or another unsupported-capability path. Confirm no GPU-only flag breaks DOM fallback.
-- **Performance checks:** compare identical scenes, viewport, browser, device, and warm-up. Report median/p95 CPU and GPU timings, upload time, draw/pass counts, skipped frames, and memory. Do not use the flag lab's synthetic renderer as the sole proof of a production win.
+- **Performance checks:** compare identical scenes, viewport, browser, device, and warm-up. Report median/p95 CPU and GPU timings, upload time, draw/pass counts, skipped frames, and memory; also include frame pacing, dropped frames, high-percentile input-to-frame latency, and long tasks. Do not use the flag lab's synthetic renderer as the sole proof of a production win.
 - **Accessibility checks:** keyboard operation, visible focus, labels/roles/states, reduced motion, and contrast in both renderers.
 
 ## Completion criteria
@@ -141,6 +171,9 @@ For each slice, migrate one component at a time; preserve its public API where p
 - UI component migration onto the new architecture is blocked until the independent pre-merge validation gate above passes and is signed off.
 - The showcase retains its current screen flows and iOS 26 visual intent, with one documented token source and shared component behavior across WebGPU and DOM fallback.
 - Both apps build, and shared performance helpers have automated tests.
+- The optimization gap review is complete: the flag lab is not treated as exhaustive; effective alternatives are incorporated after validation, while rejected or unverified candidates have documented reasons/status.
+- Performance and smoothness are judged against a documented baseline using frame pacing, dropped frames, high-percentile latency, CPU/GPU/upload costs, and memory—not average FPS alone.
 - Runtime flags are typed, capability-aware, observable, reversible, and covered by tests; `legacy` remains a useful regression escape hatch.
+- The delivered ecosystem has current architecture and design docs, component/API and accessibility guidance, a flag catalog, benchmark runbook/results and evidence links, decision records, and setup/test/troubleshooting instructions.
+- Code remains modular, readable, consistently named, and free of duplicate GPU caches/profilers or unbounded resource lifetimes; complexity is added only when measured benefit justifies its maintenance cost.
 - Optimizations are enabled by default only when they pass correctness checks and show a repeatable improvement on the actual showcase. `renderBundles`, `workerRenderer`, and timestamp profiling remain opt-in until their trade-offs are demonstrated.
-- No duplicate GPU caches/profilers or unbounded resource lifetimes are introduced during the rewrite.
