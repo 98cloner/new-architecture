@@ -1,6 +1,6 @@
 # new-architecture
 
-This repository contains two standalone React + Vite prototypes: an iOS 26 Liquid Glass showcase and a WebGPU performance/feature-flag lab. The proposed component and design rewrite is documented in [REWRITE_PLAN.md](REWRITE_PLAN.md).
+This repository contains two standalone React + Vite prototypes: an iOS 26 Liquid Glass showcase and a WebGPU performance/feature-flag lab. The proposed component and design rewrite is documented in [REWRITE_PLAN.md](REWRITE_PLAN.md) and published as [HTML](https://98cloner.github.io/new-architecture/REWRITE_PLAN.html).
 
 ## Projects
 
@@ -16,6 +16,7 @@ The GitHub Pages workflow publishes each app below the repository site:
 - [iOS 26 UI Showcase](https://98cloner.github.io/new-architecture/ios-26-ui-showcase/)
 - [Flag System Lab](https://98cloner.github.io/new-architecture/new-arch-implement-flag-system/)
 - [Demo index](https://98cloner.github.io/new-architecture/)
+- [iOS showcase rewrite plan](https://98cloner.github.io/new-architecture/REWRITE_PLAN.html)
 
 The first deployment runs when the Pages workflow is merged to `main`; later pushes to `main` publish both apps together.
 
