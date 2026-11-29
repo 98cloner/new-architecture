@@ -1,0 +1,442 @@
+{
+ "env1": {
+  "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36",
+  "adapter": "SwiftShader Device (Subzero)",
+  "arch": "swiftshader",
+  "dpr": 1,
+  "glass": 24,
+  "frames": 40,
+  "warmup": 8,
+  "scene": "430x932 css px"
+ },
+ "env3": {
+  "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36",
+  "adapter": "SwiftShader Device (Subzero)",
+  "arch": "swiftshader",
+  "dpr": 3,
+  "glass": 24,
+  "frames": 20,
+  "warmup": 4,
+  "scene": "430x932 css px"
+ },
+ "phases": [
+  {
+   "phase": {
+    "id": "p1",
+    "title": "\u0641\u0627\u0632 \u06f1 \u2014 Dirty-Flag + Frame-skip \u0648\u0627\u0642\u0639\u06cc"
+   },
+   "rows": [
+    {
+     "scenario": {
+      "id": "idle"
+     },
+     "before": {
+      "fps": 8.155110195926678,
+      "encodeMs": 0.39500000002444724,
+      "mainMs": 0.39750000002095476,
+      "uploadMs": 0,
+      "glassDraws": 24,
+      "layerDraws": 6,
+      "passes": 11,
+      "bindGroupsCreated": 39,
+      "textureMB": 2.6438140869140625,
+      "skippedPct": 0,
+      "scenario": "idle"
+     },
+     "after": {
+      "fps": 6557.377049080213,
+      "encodeMs": 0,
+      "mainMs": 0,
+      "uploadMs": 0,
+      "glassDraws": 0,
+      "layerDraws": 0,
+      "passes": 0,
+      "bindGroupsCreated": 0,
+      "textureMB": 2.6438140869140625,
+      "skippedPct": 100,
+      "scenario": "idle"
+     }
+    },
+    {
+     "scenario": {
+      "id": "one"
+     },
+     "before": {
+      "fps": 8.334027835653215,
+      "encodeMs": 0.3174999999755528,
+      "mainMs": 0.34499999998370184,
+      "uploadMs": 0,
+      "glassDraws": 24,
+      "layerDraws": 6,
+      "passes": 11,
+      "bindGroupsCreated": 39,
+      "textureMB": 2.6438140869140625,
+      "skippedPct": 0,
+      "scenario": "one"
+     },
+     "after": {
+      "fps": 151.5725653655886,
+      "encodeMs": 0.05250000000232831,
+      "mainMs": 0.06000000000931323,
+      "uploadMs": 0,
+      "glassDraws": 4,
+      "layerDraws": 0,
+      "passes": 1,
+      "bindGroupsCreated": 4,
+      "textureMB": 2.6438140869140625,
+      "skippedPct": 0,
+      "scenario": "one"
+     }
+    },
+    {
+     "scenario": {
+      "id": "five"
+     },
+     "before": {
+      "fps": 8.378893567104628,
+      "encodeMs": 0.3100000000093132,
+      "mainMs": 0.34500000000698494,
+      "uploadMs": 0,
+      "glassDraws": 24,
+      "layerDraws": 6,
+      "passes": 11,
+      "bindGroupsCreated": 39,
+      "textureMB": 2.6438140869140625,
+      "skippedPct": 0,
+      "scenario": "five"
+     },
+     "after": {
+      "fps": 29.186428310835463,
+      "encodeMs": 0.15,
+      "mainMs": 0.16499999999068676,
+      "uploadMs": 0.0024999999965075403,
+      "glassDraws": 12,
+      "layerDraws": 0,
+      "passes": 1,
+      "bindGroupsCreated": 12,
+      "textureMB": 2.6438140869140625,
+      "skippedPct": 0,
+      "scenario": "five"
+     }
+    },
+    {
+     "scenario": {
+      "id": "all"
+     },
+     "before": {
+      "fps": 8.099297385951845,
+      "encodeMs": 0.2974999999976717,
+      "mainMs": 0.3199999999895226,
+      "uploadMs": 0,
+      "glassDraws": 24,
+      "layerDraws": 6,
+      "passes": 11,
+      "bindGroupsCreated": 39,
+      "textureMB": 2.6438140869140625,
+      "skippedPct": 0,
+      "scenario": "all"
+     },
+     "after": {
+      "fps": 10.526592805074076,
+      "encodeMs": 0.20500000000465662,
+      "mainMs": 0.22750000000814907,
+      "uploadMs": 0,
+      "glassDraws": 24,
+      "layerDraws": 0,
+      "passes": 1,
+      "bindGroupsCreated": 24,
+      "textureMB": 2.6438140869140625,
+      "skippedPct": 0,
+      "scenario": "all"
+     }
+    }
+   ]
+  },
+  {
+   "phase": {
+    "id": "p3-3",
+    "title": "\u06f3.\u06f3 \u2014 \u06a9\u0634 BindGroup"
+   },
+   "rows": [
+    {
+     "scenario": {
+      "id": "five"
+     },
+     "before": {
+      "fps": 29.649395893561742,
+      "encodeMs": 0.10750000000116415,
+      "mainMs": 0.11999999999534339,
+      "uploadMs": 0,
+      "glassDraws": 12,
+      "layerDraws": 0,
+      "passes": 1,
+      "bindGroupsCreated": 12,
+      "textureMB": 2.6438140869140625,
+      "skippedPct": 0,
+      "scenario": "five"
+     },
+     "after": {
+      "fps": 26.759432700025926,
+      "encodeMs": 0.11750000000465662,
+      "mainMs": 0.1300000000046566,
+      "uploadMs": 0.0025000000023283064,
+      "glassDraws": 12,
+      "layerDraws": 0,
+      "passes": 1,
+      "bindGroupsCreated": 0,
+      "textureMB": 2.6438140869140625,
+      "skippedPct": 0,
+      "scenario": "five"
+     }
+    },
+    {
+     "scenario": {
+      "id": "all"
+     },
+     "before": {
+      "fps": 10.42453936566716,
+      "encodeMs": 0.1975000000325963,
+      "mainMs": 0.2150000000197906,
+      "uploadMs": 0,
+      "glassDraws": 24,
+      "layerDraws": 0,
+      "passes": 1,
+      "bindGroupsCreated": 24,
+      "textureMB": 2.6438140869140625,
+      "skippedPct": 0,
+      "scenario": "all"
+     },
+     "after": {
+      "fps": 10.901558922926116,
+      "encodeMs": 0.1349999999802094,
+      "mainMs": 0.14499999998370186,
+      "uploadMs": 0.0024999999965075403,
+      "glassDraws": 24,
+      "layerDraws": 0,
+      "passes": 1,
+      "bindGroupsCreated": 0,
+      "textureMB": 2.6438140869140625,
+      "skippedPct": 0,
+      "scenario": "all"
+     }
+    }
+   ]
+  },
+  {
+   "phase": {
+    "id": "p3-2",
+    "title": "\u06f3.\u06f2 \u2014 GPURenderBundle (\u0622\u0632\u0645\u0627\u06cc\u0634\u06cc)"
+   },
+   "rows": [
+    {
+     "scenario": {
+      "id": "five"
+     },
+     "before": {
+      "fps": 29.507229271174477,
+      "encodeMs": 0.10500000001629814,
+      "mainMs": 0.10750000001280569,
+      "uploadMs": 0,
+      "glassDraws": 12,
+      "layerDraws": 0,
+      "passes": 1,
+      "bindGroupsCreated": 0,
+      "textureMB": 2.6438140869140625,
+      "skippedPct": 0,
+      "scenario": "five"
+     },
+     "after": {
+      "fps": 29.97377294866991,
+      "encodeMs": 0.06749999999883585,
+      "mainMs": 0.07000000000116416,
+      "uploadMs": 0,
+      "glassDraws": 12,
+      "layerDraws": 0,
+      "passes": 1,
+      "bindGroupsCreated": 0,
+      "textureMB": 2.6438140869140625,
+      "skippedPct": 0,
+      "scenario": "five"
+     }
+    },
+    {
+     "scenario": {
+      "id": "all"
+     },
+     "before": {
+      "fps": 10.790396547073104,
+      "encodeMs": 0.18000000001629815,
+      "mainMs": 0.19500000000698492,
+      "uploadMs": 0,
+      "glassDraws": 24,
+      "layerDraws": 0,
+      "passes": 1,
+      "bindGroupsCreated": 0,
+      "textureMB": 2.6438140869140625,
+      "skippedPct": 0,
+      "scenario": "all"
+     },
+     "after": {
+      "fps": 10.841577449518905,
+      "encodeMs": 0.1474999999802094,
+      "mainMs": 0.14999999997671692,
+      "uploadMs": 0,
+      "glassDraws": 24,
+      "layerDraws": 0,
+      "passes": 1,
+      "bindGroupsCreated": 0,
+      "textureMB": 2.6438140869140625,
+      "skippedPct": 0,
+      "scenario": "all"
+     }
+    }
+   ]
+  },
+  {
+   "phase": {
+    "id": "p3-1",
+    "title": "\u06f3.\u06f1 \u2014 Worker + OffscreenCanvas (\u0622\u0632\u0645\u0627\u06cc\u0634\u06cc)"
+   },
+   "rows": [
+    {
+     "scenario": {
+      "id": "five"
+     },
+     "before": {
+      "fps": 30.38359285985568,
+      "encodeMs": 0.05249999997904524,
+      "mainMs": 0.05249999997904524,
+      "uploadMs": 0,
+      "glassDraws": 12,
+      "layerDraws": 0,
+      "passes": 1,
+      "bindGroupsCreated": 0,
+      "textureMB": 2.6438140869140625,
+      "skippedPct": 0,
+      "scenario": "five"
+     },
+     "after": {
+      "fps": 24.542888697999054,
+      "encodeMs": 0.14249999999301508,
+      "mainMs": 0.08750000001164153,
+      "uploadMs": 0.0024999999965075403,
+      "glassDraws": 12,
+      "layerDraws": 0,
+      "passes": 1,
+      "bindGroupsCreated": 0,
+      "textureMB": 2.6438140869140625,
+      "skippedPct": 0,
+      "scenario": "five"
+     }
+    },
+    {
+     "scenario": {
+      "id": "all"
+     },
+     "before": {
+      "fps": 10.594062028232653,
+      "encodeMs": 0.13499999998603016,
+      "mainMs": 0.15999999998603015,
+      "uploadMs": 0,
+      "glassDraws": 24,
+      "layerDraws": 0,
+      "passes": 1,
+      "bindGroupsCreated": 0,
+      "textureMB": 2.6438140869140625,
+      "skippedPct": 0,
+      "scenario": "all"
+     },
+     "after": {
+      "fps": 10.492078480747292,
+      "encodeMs": 0.18750000000582076,
+      "mainMs": 0.09250000000465661,
+      "uploadMs": 0,
+      "glassDraws": 24,
+      "layerDraws": 0,
+      "passes": 1,
+      "bindGroupsCreated": 0,
+      "textureMB": 2.6438140869140625,
+      "skippedPct": 0,
+      "scenario": "all"
+     }
+    }
+   ]
+  }
+ ],
+ "adaptiveDpr3": {
+  "phase": {
+   "id": "p3-5",
+   "title": "\u06f3.\u06f5 \u2014 \u0631\u0632\u0648\u0644\u0648\u0634\u0646 \u062a\u0637\u0628\u06cc\u0642\u06cc \u06a9\u067e\u0686\u0631"
+  },
+  "rows": [
+   {
+    "scenario": {
+     "id": "recapture"
+    },
+    "before": {
+     "fps": 6.493717328484396,
+     "encodeMs": 13.179999999993015,
+     "mainMs": 13.199999999988359,
+     "uploadMs": 12.924999999988358,
+     "glassDraws": 16,
+     "layerDraws": 4,
+     "passes": 11,
+     "bindGroupsCreated": 0,
+     "textureMB": 23.806438446044922,
+     "skippedPct": 0,
+     "scenario": "recapture"
+    },
+    "after": {
+     "fps": 8.95295223599926,
+     "encodeMs": 10.980000000051223,
+     "mainMs": 11.005000000039582,
+     "uploadMs": 10.605000000039581,
+     "glassDraws": 16,
+     "layerDraws": 4,
+     "passes": 11,
+     "bindGroupsCreated": 0,
+     "textureMB": 18.682689666748047,
+     "skippedPct": 0,
+     "scenario": "recapture"
+    }
+   }
+  ]
+ },
+ "equivalence": {
+  "maxChannelDiff": 0,
+  "differingPct": 0,
+  "pixels": 400760
+ },
+ "dom": [
+  {
+   "mode": "legacy",
+   "frames": 90,
+   "scriptMs": 0.199999999997413,
+   "scriptP95": 0.30000000004656613,
+   "forcedLayouts": 26.255555555555556,
+   "sizeWrites": 1,
+   "roDeliveries": 1.2555555555555555
+  },
+  {
+   "mode": "batched",
+   "frames": 90,
+   "scriptMs": 0.06777777777622557,
+   "scriptP95": 0.19999999995343387,
+   "forcedLayouts": 1,
+   "sizeWrites": 1,
+   "roDeliveries": 1.2555555555555555
+  }
+ ],
+ "profile": {
+  "cpuEncodeMs": 0.3799999999930151,
+  "uploadMs": 15.679999999934807,
+  "gpuMs": 995.9924761,
+  "verdict": "fragment-shader",
+  "passMs": {
+   "layers": 139.4797914,
+   "backdrop": 52.23670425,
+   "glass": 804.2759804499999
+  },
+  "gpuTimestamps": true
+ }
+}
