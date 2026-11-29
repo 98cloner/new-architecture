@@ -6,8 +6,14 @@ cd "$ROOT_DIR"
 SITE_DIR="${1:-_site}"
 mkdir -p "$SITE_DIR"
 
-{
-  cat <<'HTML'
+render_markdown() {
+  local source="$1"
+  local html_name="$2"
+  local page_title="$3"
+  local markdown_name="${html_name%.html}.md"
+
+  {
+    cat <<HTML
 <!doctype html>
 <html lang="en">
   <head>
@@ -15,7 +21,7 @@ mkdir -p "$SITE_DIR"
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" content="#10141d" />
-    <title>iOS 26 Showcase Rewrite Plan · New Architecture</title>
+    <title>${page_title} · New Architecture</title>
     <style>
       :root { color-scheme: light dark; font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: #10141d; color: #edf2fb; }
       * { box-sizing: border-box; }
@@ -44,11 +50,16 @@ mkdir -p "$SITE_DIR"
     <main>
       <nav aria-label="Breadcrumb"><a href="./">← All demos</a></nav>
 HTML
-  npx --yes marked@15.0.7 REWRITE_PLAN.md
-  cat <<'HTML'
+    npx --yes marked@15.0.7 "$source"
+    cat <<'HTML'
     </main>
   </body>
 </html>
 HTML
-} > "$SITE_DIR/REWRITE_PLAN.html"
-cp REWRITE_PLAN.md "$SITE_DIR/REWRITE_PLAN.md"
+  } > "$SITE_DIR/$html_name"
+
+  cp "$source" "$SITE_DIR/$markdown_name"
+}
+
+render_markdown "REWRITE_PLAN.md" "REWRITE_PLAN.html" "iOS 26 Showcase Rewrite Plan"
+render_markdown "docs/evidence-report.md" "evidence-report.html" "Phase 4 Evidence Report"

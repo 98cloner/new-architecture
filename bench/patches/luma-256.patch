@@ -1,0 +1,56 @@
+--- a/src/glass/material/luma.ts	2026-11-29 12:44:48.883665348 +0000
++++ b/src/glass/material/luma.ts	2026-11-29 12:44:48.883665348 +0000
+@@ -1,6 +1,6 @@
+ import {fma64} from '../math.js';
+ 
+-export const LUMA_LIMITS = {maxComputeInvocationsPerWorkgroup: 512, maxComputeWorkgroupSizeX: 32, maxComputeWorkgroupSizeY: 16, maxComputeWorkgroupStorageSize: 512 * 16};
++export const LUMA_LIMITS = {maxComputeInvocationsPerWorkgroup: 256, maxComputeWorkgroupSizeX: 16, maxComputeWorkgroupSizeY: 16, maxComputeWorkgroupStorageSize: 256 * 16};
+ 
+ const u16 = (x: number, y: number) => {
+   if (![x, y].every((v) => Number.isInteger(v) && v >= 0 && v <= 0xffff)) throw new RangeError('luma ushort2 field is out of range');
+@@ -17,7 +17,7 @@
+ export function lumaDispatch(origin: readonly number[], bounds: readonly number[]) {
+   const width = bounds[0] - origin[0], height = bounds[1] - origin[1];
+   if (width < 0 || height < 0) throw new RangeError('luma bounds must not precede origin');
+-  const groupsX = Math.ceil(Math.ceil(width / 8) / 32), groupsY = Math.ceil(height / 16), threadGroupCount = groupsX * groupsY;
++  const groupsX = Math.ceil(Math.ceil(width / 16) / 16), groupsY = Math.ceil(height / 16), threadGroupCount = groupsX * groupsY;
+   return {groupsX, groupsY, threadGroupCount, iterations: threadGroupCount};
+ }
+ export function lumaUniform({origin, bounds, level, pixelPerSample = 1}: {origin: readonly number[]; bounds: readonly number[]; level: number; pixelPerSample?: number}) {
+@@ -41,13 +41,13 @@
+ @group(0) @binding(1) var<uniform> stage1Uniforms: LumaComputeUniforms;
+ @group(0) @binding(2) var<storage, read_write> stage1Output: array<vec4<f32>>;
+ 
+-var<workgroup> stage1Partial: array<vec4<f32>, 512>;
++var<workgroup> stage1Partial: array<vec4<f32>, 256>;
+ 
+ fn unpackU16Pair(value: u32) -> vec2<u32> {
+   return vec2<u32>(value & 0xffffu, value >> 16u);
+ }
+ 
+-@compute @workgroup_size(32, 16, 1)
++@compute @workgroup_size(16, 16, 1)
+ fn computeAverageLuma(
+   @builtin(global_invocation_id) gid: vec3<u32>,
+   @builtin(local_invocation_index) localIndex: u32,
+@@ -56,9 +56,9 @@
+ ) {
+   let origin = unpackU16Pair(stage1Uniforms.packedOrigin);
+   let bounds = unpackU16Pair(stage1Uniforms.packedBounds);
+-  var point = vec2<u32>(gid.x * 8u + origin.x, gid.y + origin.y);
++  var point = vec2<u32>(gid.x * 16u + origin.x, gid.y + origin.y);
+   var local = vec4<f32>(0.0);
+-  for (var index = 0u; index < 8u; index += 1u) {
++  for (var index = 0u; index < 16u; index += 1u) {
+     if (point.x < bounds.x && point.y < bounds.y) {
+       local = local + textureLoad(stage1Texture, vec2<i32>(point), 0);
+     }
+@@ -67,7 +67,7 @@
+   stage1Partial[localIndex] = local;
+   workgroupBarrier();
+ 
+-  var stride = 256u;
++  var stride = 128u;
+   loop {
+     if (localIndex < stride) {
+       stage1Partial[localIndex] =

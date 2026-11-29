@@ -11,9 +11,9 @@
  *
  * Reported: script time per frame (forced layouts show up as script time), p95, and layout reads/writes counts.
  */
-import { LayoutBatcher } from '../perf/layout-batcher';
-import { SizeObserverHub } from '../perf/size-hub';
-import { JankProbe } from '../perf/webkit-guard';
+import { LayoutBatcher } from '@new-arch/perf-core';
+import { SizeObserverHub } from '@new-arch/perf-core';
+import { JankProbe } from '@new-arch/perf-core';
 
 export interface DomBenchResult {
   mode: 'legacy' | 'batched';

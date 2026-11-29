@@ -10,7 +10,7 @@
  */
 import { createDriver } from './driver';
 import { LEGACY_SCENE_FLAGS, type FrameMetrics, type SceneFlags } from './renderer';
-import { classifyBottleneck, type BottleneckReport } from '../perf/gpu-profiler';
+import { classifyBottleneck, type BottleneckReport } from '@new-arch/perf-core';
 import { SCENARIOS, type Scenario } from './scenarios';
 import type { SceneInit } from './model';
 

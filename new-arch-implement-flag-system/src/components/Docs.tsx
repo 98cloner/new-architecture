@@ -1,20 +1,20 @@
 import { useState } from 'react';
-import dirty from '../perf/dirty.ts?raw';
-import flags from '../perf/flags.ts?raw';
-import damage from '../perf/damage.ts?raw';
-import bindGroupCache from '../perf/bind-group-cache.ts?raw';
-import renderBundles from '../perf/render-bundles.ts?raw';
-import adaptive from '../perf/adaptive-capture.ts?raw';
-import profiler from '../perf/gpu-profiler.ts?raw';
-import layoutBatcher from '../perf/layout-batcher.ts?raw';
-import sizeHub from '../perf/size-hub.ts?raw';
-import webkit from '../perf/webkit-guard.ts?raw';
-import scrollTl from '../perf/scroll-timeline.ts?raw';
+import dirty from '../../../packages/perf-core/src/dirty.ts?raw';
+import flags from '../../../packages/perf-core/src/registry.ts?raw';
+import damage from '../../../packages/perf-core/src/damage.ts?raw';
+import bindGroupCache from '../../../packages/perf-core/src/bind-group-cache.ts?raw';
+import renderBundles from '../../../packages/perf-core/src/render-bundles.ts?raw';
+import adaptive from '../../../packages/perf-core/src/adaptive-capture.ts?raw';
+import profiler from '../../../packages/perf-core/src/gpu-profiler.ts?raw';
+import layoutBatcher from '../../../packages/perf-core/src/layout-batcher.ts?raw';
+import sizeHub from '../../../packages/perf-core/src/size-hub.ts?raw';
+import webkit from '../../../packages/perf-core/src/webkit-guard.ts?raw';
+import scrollTl from '../../../packages/perf-core/src/scroll-timeline.ts?raw';
 import model from '../lab/model.ts?raw';
 import renderer from '../lab/renderer.ts?raw';
 import worker from '../lab/worker.ts?raw';
 import bench from '../lab/bench.ts?raw';
-import tests from '../../tests/perf.test.ts?raw';
+import tests from '../../../packages/perf-core/tests/helpers.test.ts?raw';
 import harness from '../../tests/bench/run.mjs?raw';
 
 const FILES: { path: string; phase: string; src: string }[] = [

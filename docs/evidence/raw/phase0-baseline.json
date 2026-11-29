@@ -1,0 +1,1618 @@
+{
+ "summary": {
+  "env": {
+   "node": "v20.20.2",
+   "cpus": 2,
+   "cpuModel": "Intel(R) Xeon(R) Processor @ 2.60GHz",
+   "totalMemMB": 1983,
+   "platform": "linux 6.1.189+",
+   "date": "2026-11-29T12:46:18.156Z",
+   "commit": "ac36af5",
+   "dirty": true,
+   "browser": "159.0.8154.6",
+   "adapter": {
+    "description": "SwiftShader Device (Subzero)",
+    "architecture": "swiftshader",
+    "features": 21
+   }
+  },
+  "config": {
+   "dist": "/tmp/showcase-variant/dist",
+   "arms": [
+    {
+     "name": "baseline",
+     "query": ""
+    }
+   ],
+   "runs": 5,
+   "warmupMs": 3000,
+   "idleMs": 4000,
+   "scenarios": [
+    "idle",
+    "tabs",
+    "scroll",
+    "menu",
+    "drag"
+   ],
+   "throwaway": true
+  },
+  "scenarios": {
+   "idle": {
+    "rendererCpuMedianMs": {
+     "perArm": {
+      "baseline": [
+       12,
+       12.1,
+       11.6,
+       11.9,
+       12.1
+      ]
+     }
+    },
+    "rendererCpuP90Ms": {
+     "perArm": {
+      "baseline": [
+       13.4,
+       14.7,
+       13.2,
+       14,
+       14
+      ]
+     }
+    },
+    "rafMedianMs": {
+     "perArm": {
+      "baseline": [
+       16.699999999999818,
+       16.699999999999818,
+       16.699999999999818,
+       16.699999999999818,
+       16.699999999999818
+      ]
+     }
+    },
+    "rafP95Ms": {
+     "perArm": {
+      "baseline": [
+       16.799999999999272,
+       16.800000000000182,
+       16.800000000000182,
+       16.800000000000182,
+       16.800000000000182
+      ]
+     }
+    },
+    "longTaskTotalMs": {
+     "perArm": {
+      "baseline": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "inputToFrameP95Ms": {
+     "perArm": {
+      "baseline": []
+     }
+    },
+    "bindGroupsPerFrame": {
+     "perArm": {
+      "baseline": [
+       2,
+       2,
+       2,
+       2,
+       2
+      ]
+     }
+    },
+    "renderPassesPerFrame": {
+     "perArm": {
+      "baseline": [
+       77,
+       77,
+       77,
+       77,
+       77
+      ]
+     }
+    },
+    "drawsPerFrame": {
+     "perArm": {
+      "baseline": [
+       73,
+       73,
+       73,
+       73,
+       73
+      ]
+     }
+    },
+    "capturesPerFrame": {
+     "perArm": {
+      "baseline": [
+       3,
+       3,
+       3,
+       3,
+       3
+      ]
+     }
+    },
+    "writeBuffersPerFrame": {
+     "perArm": {
+      "baseline": [
+       108,
+       108,
+       108,
+       108,
+       108
+      ]
+     }
+    },
+    "peakTexMB": {
+     "perArm": {
+      "baseline": [
+       51.36392084757487,
+       51.36392084757487,
+       51.36392084757487,
+       51.36392084757487,
+       51.36392084757487
+      ]
+     }
+    },
+    "glassFps": {
+     "perArm": {
+      "baseline": [
+       30.73002548343594,
+       29.22515861517693,
+       30.2295950233587,
+       30.228839812131156,
+       29.979763659529294
+      ]
+     }
+    }
+   },
+   "tabs": {
+    "rendererCpuMedianMs": {
+     "perArm": {
+      "baseline": [
+       36.6,
+       37.4,
+       36.6,
+       37.3,
+       36.3
+      ]
+     }
+    },
+    "rendererCpuP90Ms": {
+     "perArm": {
+      "baseline": [
+       49.7,
+       51.7,
+       48.8,
+       47.8,
+       47.8
+      ]
+     }
+    },
+    "rafMedianMs": {
+     "perArm": {
+      "baseline": [
+       33.400000000001455,
+       49.899999999999636,
+       49.899999999999636,
+       49.899999999999636,
+       49.899999999999636
+      ]
+     }
+    },
+    "rafP95Ms": {
+     "perArm": {
+      "baseline": [
+       66.70000000000073,
+       76.66000000000085,
+       66.70000000000073,
+       66.70000000000073,
+       66.70000000000073
+      ]
+     }
+    },
+    "longTaskTotalMs": {
+     "perArm": {
+      "baseline": [
+       1705,
+       1506,
+       1186,
+       1204,
+       1222
+      ]
+     }
+    },
+    "inputToFrameP95Ms": {
+     "perArm": {
+      "baseline": [
+       66.50000000001819,
+       66.12500000004093,
+       61.824999999907504,
+       42.700000000075306,
+       48.1500000000583
+      ]
+     }
+    },
+    "bindGroupsPerFrame": {
+     "perArm": {
+      "baseline": [
+       22.33116883116883,
+       22.97986577181208,
+       22.18064516129032,
+       22.333333333333332,
+       22.42948717948718
+      ]
+     }
+    },
+    "renderPassesPerFrame": {
+     "perArm": {
+      "baseline": [
+       79.2012987012987,
+       79.06711409395973,
+       78.7483870967742,
+       78.49358974358974,
+       79.38461538461539
+      ]
+     }
+    },
+    "drawsPerFrame": {
+     "perArm": {
+      "baseline": [
+       77.38311688311688,
+       77.18791946308725,
+       76.7741935483871,
+       76.62820512820512,
+       77.43589743589743
+      ]
+     }
+    },
+    "capturesPerFrame": {
+     "perArm": {
+      "baseline": [
+       14.766233766233766,
+       14.74496644295302,
+       14.67741935483871,
+       14.679487179487179,
+       14.692307692307692
+      ]
+     }
+    },
+    "writeBuffersPerFrame": {
+     "perArm": {
+      "baseline": [
+       153.14935064935065,
+       152.90604026845637,
+       151.8516129032258,
+       151.72435897435898,
+       152.76923076923077
+      ]
+     }
+    },
+    "peakTexMB": {
+     "perArm": {
+      "baseline": [
+       54.98745155334473,
+       54.581400871276855,
+       55.01345634460449,
+       54.570069313049316,
+       54.585880279541016
+      ]
+     }
+    },
+    "glassFps": {
+     "perArm": {
+      "baseline": [
+       22.48208003036533,
+       21.536460215364603,
+       22.659493596865605,
+       22.672441356858105,
+       22.62345007613661
+      ]
+     }
+    }
+   },
+   "scroll": {
+    "rendererCpuMedianMs": {
+     "perArm": {
+      "baseline": [
+       40.7,
+       42.2,
+       42,
+       42.2,
+       44
+      ]
+     }
+    },
+    "rendererCpuP90Ms": {
+     "perArm": {
+      "baseline": [
+       55.4,
+       50.5,
+       50.7,
+       48.7,
+       49.4
+      ]
+     }
+    },
+    "rafMedianMs": {
+     "perArm": {
+      "baseline": [
+       16.700000000000728,
+       16.700000000000728,
+       16.700000000000728,
+       16.700000000000728,
+       16.700000000000728
+      ]
+     }
+    },
+    "rafP95Ms": {
+     "perArm": {
+      "baseline": [
+       66.60000000000109,
+       50.099999999998545,
+       50.099999999998545,
+       50.099999999999724,
+       50.09999999999991
+      ]
+     }
+    },
+    "longTaskTotalMs": {
+     "perArm": {
+      "baseline": [
+       1679,
+       798,
+       1058,
+       728,
+       883
+      ]
+     }
+    },
+    "inputToFrameP95Ms": {
+     "perArm": {
+      "baseline": [
+       15.350000000000364,
+       29.10000000004584,
+       29.19999999994252,
+       28.30000000000109,
+       30.90000000001055
+      ]
+     }
+    },
+    "bindGroupsPerFrame": {
+     "perArm": {
+      "baseline": [
+       6.714285714285714,
+       6.653846153846154,
+       6.495145631067961,
+       7.019047619047619,
+       6.5673076923076925
+      ]
+     }
+    },
+    "renderPassesPerFrame": {
+     "perArm": {
+      "baseline": [
+       66.23809523809524,
+       65.74038461538461,
+       65.57281553398059,
+       66.17142857142858,
+       66.13461538461539
+      ]
+     }
+    },
+    "drawsPerFrame": {
+     "perArm": {
+      "baseline": [
+       62.40952380952381,
+       61.82692307692308,
+       61.786407766990294,
+       62.333333333333336,
+       62.25961538461539
+      ]
+     }
+    },
+    "capturesPerFrame": {
+     "perArm": {
+      "baseline": [
+       19,
+       19,
+       19,
+       19,
+       19
+      ]
+     }
+    },
+    "writeBuffersPerFrame": {
+     "perArm": {
+      "baseline": [
+       113.72380952380952,
+       112.23076923076923,
+       112.45631067961165,
+       113.47619047619048,
+       113.23076923076923
+      ]
+     }
+    },
+    "peakTexMB": {
+     "perArm": {
+      "baseline": [
+       54.98745155334473,
+       54.581400871276855,
+       55.01345634460449,
+       54.570069313049316,
+       54.585880279541016
+      ]
+     }
+    },
+    "glassFps": {
+     "perArm": {
+      "baseline": [
+       11.909082660375741,
+       11.911715859762579,
+       11.74619104096351,
+       11.919221731579064,
+       11.80691158439668
+      ]
+     }
+    }
+   },
+   "menu": {
+    "rendererCpuMedianMs": {
+     "perArm": {
+      "baseline": [
+       47.3,
+       46.2,
+       47.1,
+       45.8,
+       46.7
+      ]
+     }
+    },
+    "rendererCpuP90Ms": {
+     "perArm": {
+      "baseline": [
+       57.2,
+       55.8,
+       53.9,
+       55.7,
+       55.6
+      ]
+     }
+    },
+    "rafMedianMs": {
+     "perArm": {
+      "baseline": [
+       49.900000000001455,
+       50,
+       50,
+       49.900000000001455,
+       50
+      ]
+     }
+    },
+    "rafP95Ms": {
+     "perArm": {
+      "baseline": [
+       83.30000000000291,
+       66.70000000000073,
+       66.70000000000073,
+       66.70000000000073,
+       66.70000000000073
+      ]
+     }
+    },
+    "longTaskTotalMs": {
+     "perArm": {
+      "baseline": [
+       2830,
+       2175,
+       2466,
+       2052,
+       2296
+      ]
+     }
+    },
+    "inputToFrameP95Ms": {
+     "perArm": {
+      "baseline": [
+       16.25119999998569,
+       19.700000000089492,
+       13.279999999916617,
+       23.1440000000337,
+       12.491200000050593
+      ]
+     }
+    },
+    "bindGroupsPerFrame": {
+     "perArm": {
+      "baseline": [
+       13.23076923076923,
+       13.021978021978022,
+       12.64516129032258,
+       12.25531914893617,
+       12.808510638297872
+      ]
+     }
+    },
+    "renderPassesPerFrame": {
+     "perArm": {
+      "baseline": [
+       90.82417582417582,
+       91.01098901098901,
+       90.15053763440861,
+       90.26595744680851,
+       90.77659574468085
+      ]
+     }
+    },
+    "drawsPerFrame": {
+     "perArm": {
+      "baseline": [
+       84.21978021978022,
+       83.96703296703296,
+       83.31182795698925,
+       83.31914893617021,
+       83.93617021276596
+      ]
+     }
+    },
+    "capturesPerFrame": {
+     "perArm": {
+      "baseline": [
+       18.78021978021978,
+       18.923076923076923,
+       18.838709677419356,
+       18.882978723404257,
+       18.851063829787233
+      ]
+     }
+    },
+    "writeBuffersPerFrame": {
+     "perArm": {
+      "baseline": [
+       160.73626373626374,
+       159.97802197802199,
+       159.0752688172043,
+       158.80851063829786,
+       160.04255319148936
+      ]
+     }
+    },
+    "peakTexMB": {
+     "perArm": {
+      "baseline": [
+       59.736178080240876,
+       59.79318968454996,
+       59.52779547373453,
+       58.163565317789704,
+       58.16589895884195
+      ]
+     }
+    },
+    "glassFps": {
+     "perArm": {
+      "baseline": [
+       15.639232130888155,
+       15.948963317384175,
+       16.16407404188755,
+       16.368037054449776,
+       16.298787994382316
+      ]
+     }
+    }
+   },
+   "drag": {
+    "rendererCpuMedianMs": {
+     "perArm": {
+      "baseline": [
+       41.4,
+       40.8,
+       41.6,
+       41.4,
+       39.8
+      ]
+     }
+    },
+    "rendererCpuP90Ms": {
+     "perArm": {
+      "baseline": [
+       50.2,
+       45,
+       46.5,
+       47.8,
+       44.5
+      ]
+     }
+    },
+    "rafMedianMs": {
+     "perArm": {
+      "baseline": [
+       50,
+       50,
+       50,
+       50,
+       50
+      ]
+     }
+    },
+    "rafP95Ms": {
+     "perArm": {
+      "baseline": [
+       66.70000000000073,
+       62.475000000000364,
+       66.70000000000073,
+       64.12500000000209,
+       64.94999999999914
+      ]
+     }
+    },
+    "longTaskTotalMs": {
+     "perArm": {
+      "baseline": [
+       1018,
+       450,
+       560,
+       694,
+       366
+      ]
+     }
+    },
+    "inputToFrameP95Ms": {
+     "perArm": {
+      "baseline": [
+       1.9999999999745328,
+       10.8600000000053,
+       2.8399999999070125,
+       6.540000000051441,
+       5.180000000094511
+      ]
+     }
+    },
+    "bindGroupsPerFrame": {
+     "perArm": {
+      "baseline": [
+       8.974789915966387,
+       9.04,
+       8.983471074380166,
+       9.17741935483871,
+       9.24390243902439
+      ]
+     }
+    },
+    "renderPassesPerFrame": {
+     "perArm": {
+      "baseline": [
+       76.5126050420168,
+       76.736,
+       76.64462809917356,
+       76.99193548387096,
+       77.0650406504065
+      ]
+     }
+    },
+    "drawsPerFrame": {
+     "perArm": {
+      "baseline": [
+       74.72268907563026,
+       74.968,
+       74.81818181818181,
+       75.2258064516129,
+       75.3089430894309
+      ]
+     }
+    },
+    "capturesPerFrame": {
+     "perArm": {
+      "baseline": [
+       17,
+       17,
+       17,
+       17,
+       17
+      ]
+     }
+    },
+    "writeBuffersPerFrame": {
+     "perArm": {
+      "baseline": [
+       146.88235294117646,
+       147.216,
+       146.69421487603304,
+       147.5483870967742,
+       147.8130081300813
+      ]
+     }
+    },
+    "peakTexMB": {
+     "perArm": {
+      "baseline": [
+       59.736178080240876,
+       59.79318968454996,
+       59.52779547373453,
+       58.163565317789704,
+       58.16589895884195
+      ]
+     }
+    },
+    "glassFps": {
+     "perArm": {
+      "baseline": [
+       20.689535267833605,
+       21.387263456866254,
+       20.89701742569453,
+       20.97961255392945,
+       21.99334835318108
+      ]
+     }
+    }
+   }
+  }
+ },
+ "runs": [
+  {
+   "arm": "baseline",
+   "query": "",
+   "run": 0,
+   "scenarios": {
+    "idle": {
+     "durationS": 4,
+     "rafFrames": 237,
+     "rafFps": 59.211512516864374,
+     "rafMedianMs": 16.699999999999818,
+     "rafP95Ms": 16.799999999999272,
+     "rafP99Ms": 27.359999999999374,
+     "droppedOver25ms": 3,
+     "longTaskCount": 0,
+     "longTaskTotalMs": 0,
+     "inputSamples": 0,
+     "inputToFrameP50Ms": null,
+     "inputToFrameP95Ms": null,
+     "glassFrames": 123,
+     "glassFps": 30.73002548343594,
+     "snapshotsDrawn": 0,
+     "reblursPerFrame": 8,
+     "rendererCpuMedianMs": 12,
+     "rendererCpuP90Ms": 13.4,
+     "profiledFrames": 123,
+     "gpuSpanMedianMs": null,
+     "timedFrames": 0,
+     "bindGroupsPerFrame": 2,
+     "renderPassesPerFrame": 77,
+     "computePassesPerFrame": 7,
+     "drawsPerFrame": 73,
+     "capturesPerFrame": 3,
+     "writeBuffersPerFrame": 108,
+     "submitsPerFrame": 1,
+     "peakTexMB": 51.36392084757487,
+     "liveTexMB": 42.0506960550944
+    },
+    "tabs": {
+     "durationS": 6.85,
+     "rafFrames": 153,
+     "rafFps": 22.336092497700623,
+     "rafMedianMs": 33.400000000001455,
+     "rafP95Ms": 66.70000000000073,
+     "rafP99Ms": 107.968,
+     "droppedOver25ms": 145,
+     "longTaskCount": 29,
+     "longTaskTotalMs": 1705,
+     "inputSamples": 6,
+     "inputToFrameP50Ms": 18.8999999999769,
+     "inputToFrameP95Ms": 66.50000000001819,
+     "glassFrames": 154,
+     "glassFps": 22.48208003036533,
+     "snapshotsDrawn": 0,
+     "reblursPerFrame": 8.623376623376624,
+     "rendererCpuMedianMs": 36.6,
+     "rendererCpuP90Ms": 49.7,
+     "profiledFrames": 154,
+     "gpuSpanMedianMs": null,
+     "timedFrames": 0,
+     "bindGroupsPerFrame": 22.33116883116883,
+     "renderPassesPerFrame": 79.2012987012987,
+     "computePassesPerFrame": 5.467532467532467,
+     "drawsPerFrame": 77.38311688311688,
+     "capturesPerFrame": 14.766233766233766,
+     "writeBuffersPerFrame": 153.14935064935065,
+     "submitsPerFrame": 1,
+     "peakTexMB": 54.98745155334473,
+     "liveTexMB": 36.8881222407023
+    },
+    "scroll": {
+     "durationS": 8.82,
+     "rafFrames": 327,
+     "rafFps": 37.088285999455884,
+     "rafMedianMs": 16.700000000000728,
+     "rafP95Ms": 66.60000000000109,
+     "rafP99Ms": 83.37399999999914,
+     "droppedOver25ms": 102,
+     "longTaskCount": 27,
+     "longTaskTotalMs": 1679,
+     "inputSamples": 91,
+     "inputToFrameP50Ms": 12.299999999977445,
+     "inputToFrameP95Ms": 15.350000000000364,
+     "glassFrames": 105,
+     "glassFps": 11.909082660375741,
+     "snapshotsDrawn": 0,
+     "reblursPerFrame": 8.304761904761905,
+     "rendererCpuMedianMs": 40.7,
+     "rendererCpuP90Ms": 55.4,
+     "profiledFrames": 105,
+     "gpuSpanMedianMs": null,
+     "timedFrames": 0,
+     "bindGroupsPerFrame": 6.714285714285714,
+     "renderPassesPerFrame": 66.23809523809524,
+     "computePassesPerFrame": 7,
+     "drawsPerFrame": 62.40952380952381,
+     "capturesPerFrame": 19,
+     "writeBuffersPerFrame": 113.72380952380952,
+     "submitsPerFrame": 1,
+     "peakTexMB": 54.98745155334473,
+     "liveTexMB": 36.61338297526041
+    },
+    "menu": {
+     "durationS": 5.82,
+     "rafFrames": 138,
+     "rafFps": 23.716637736951267,
+     "rafMedianMs": 49.900000000001455,
+     "rafP95Ms": 83.30000000000291,
+     "rafP99Ms": 110.47131999999903,
+     "droppedOver25ms": 91,
+     "longTaskCount": 48,
+     "longTaskTotalMs": 2830,
+     "inputSamples": 5,
+     "inputToFrameP50Ms": 11.099999999998545,
+     "inputToFrameP95Ms": 16.25119999998569,
+     "glassFrames": 91,
+     "glassFps": 15.639232130888155,
+     "snapshotsDrawn": 0,
+     "reblursPerFrame": 10.362637362637363,
+     "rendererCpuMedianMs": 47.3,
+     "rendererCpuP90Ms": 57.2,
+     "profiledFrames": 91,
+     "gpuSpanMedianMs": null,
+     "timedFrames": 0,
+     "bindGroupsPerFrame": 13.23076923076923,
+     "renderPassesPerFrame": 90.82417582417582,
+     "computePassesPerFrame": 5,
+     "drawsPerFrame": 84.21978021978022,
+     "capturesPerFrame": 18.78021978021978,
+     "writeBuffersPerFrame": 160.73626373626374,
+     "submitsPerFrame": 1,
+     "peakTexMB": 59.736178080240876,
+     "liveTexMB": 43.75570519765217
+    },
+    "drag": {
+     "durationS": 5.75,
+     "rafFrames": 119,
+     "rafFps": 20.689535267833605,
+     "rafMedianMs": 50,
+     "rafP95Ms": 66.70000000000073,
+     "rafP99Ms": 83.30000000000226,
+     "droppedOver25ms": 118,
+     "longTaskCount": 18,
+     "longTaskTotalMs": 1018,
+     "inputSamples": 43,
+     "inputToFrameP50Ms": -4.000000000021828,
+     "inputToFrameP95Ms": 1.9999999999745328,
+     "glassFrames": 119,
+     "glassFps": 20.689535267833605,
+     "snapshotsDrawn": 0,
+     "reblursPerFrame": 8.806722689075631,
+     "rendererCpuMedianMs": 41.4,
+     "rendererCpuP90Ms": 50.2,
+     "profiledFrames": 119,
+     "gpuSpanMedianMs": null,
+     "timedFrames": 0,
+     "bindGroupsPerFrame": 8.974789915966387,
+     "renderPassesPerFrame": 76.5126050420168,
+     "computePassesPerFrame": 5,
+     "drawsPerFrame": 74.72268907563026,
+     "capturesPerFrame": 17,
+     "writeBuffersPerFrame": 146.88235294117646,
+     "submitsPerFrame": 1,
+     "peakTexMB": 59.736178080240876,
+     "liveTexMB": 48.2343448003133
+    }
+   },
+   "errors": [],
+   "loadavg": 1.18,
+   "flags": null,
+   "position": 0
+  },
+  {
+   "arm": "baseline",
+   "query": "",
+   "run": 1,
+   "scenarios": {
+    "idle": {
+     "durationS": 4,
+     "rafFrames": 233,
+     "rafFps": 58.20052954988226,
+     "rafMedianMs": 16.699999999999818,
+     "rafP95Ms": 16.800000000000182,
+     "rafP99Ms": 33.30000000000018,
+     "droppedOver25ms": 7,
+     "longTaskCount": 0,
+     "longTaskTotalMs": 0,
+     "inputSamples": 0,
+     "inputToFrameP50Ms": null,
+     "inputToFrameP95Ms": null,
+     "glassFrames": 117,
+     "glassFps": 29.22515861517693,
+     "snapshotsDrawn": 0,
+     "reblursPerFrame": 8,
+     "rendererCpuMedianMs": 12.1,
+     "rendererCpuP90Ms": 14.7,
+     "profiledFrames": 117,
+     "gpuSpanMedianMs": null,
+     "timedFrames": 0,
+     "bindGroupsPerFrame": 2,
+     "renderPassesPerFrame": 77,
+     "computePassesPerFrame": 7,
+     "drawsPerFrame": 73,
+     "capturesPerFrame": 3,
+     "writeBuffersPerFrame": 108,
+     "submitsPerFrame": 1,
+     "peakTexMB": 51.36392084757487,
+     "liveTexMB": 42.0506960550944
+    },
+    "tabs": {
+     "durationS": 6.92,
+     "rafFrames": 149,
+     "rafFps": 21.536460215364603,
+     "rafMedianMs": 49.899999999999636,
+     "rafP95Ms": 76.66000000000085,
+     "rafP99Ms": 100,
+     "droppedOver25ms": 141,
+     "longTaskCount": 24,
+     "longTaskTotalMs": 1506,
+     "inputSamples": 6,
+     "inputToFrameP50Ms": 30.70000000006985,
+     "inputToFrameP95Ms": 66.12500000004093,
+     "glassFrames": 149,
+     "glassFps": 21.536460215364603,
+     "snapshotsDrawn": 0,
+     "reblursPerFrame": 8.604026845637584,
+     "rendererCpuMedianMs": 37.4,
+     "rendererCpuP90Ms": 51.7,
+     "profiledFrames": 149,
+     "gpuSpanMedianMs": null,
+     "timedFrames": 0,
+     "bindGroupsPerFrame": 22.97986577181208,
+     "renderPassesPerFrame": 79.06711409395973,
+     "computePassesPerFrame": 5.4630872483221475,
+     "drawsPerFrame": 77.18791946308725,
+     "capturesPerFrame": 14.74496644295302,
+     "writeBuffersPerFrame": 152.90604026845637,
+     "submitsPerFrame": 1,
+     "peakTexMB": 54.581400871276855,
+     "liveTexMB": 36.90214029947916
+    },
+    "scroll": {
+     "durationS": 8.73,
+     "rafFrames": 329,
+     "rafFps": 37.68225497944123,
+     "rafMedianMs": 16.700000000000728,
+     "rafP95Ms": 50.099999999998545,
+     "rafP99Ms": 66.70000000000073,
+     "droppedOver25ms": 104,
+     "longTaskCount": 14,
+     "longTaskTotalMs": 798,
+     "inputSamples": 91,
+     "inputToFrameP50Ms": 13.000000000047294,
+     "inputToFrameP95Ms": 29.10000000004584,
+     "glassFrames": 104,
+     "glassFps": 11.911715859762579,
+     "snapshotsDrawn": 0,
+     "reblursPerFrame": 8.288461538461538,
+     "rendererCpuMedianMs": 42.2,
+     "rendererCpuP90Ms": 50.5,
+     "profiledFrames": 104,
+     "gpuSpanMedianMs": null,
+     "timedFrames": 0,
+     "bindGroupsPerFrame": 6.653846153846154,
+     "renderPassesPerFrame": 65.74038461538461,
+     "computePassesPerFrame": 7,
+     "drawsPerFrame": 61.82692307692308,
+     "capturesPerFrame": 19,
+     "writeBuffersPerFrame": 112.23076923076923,
+     "submitsPerFrame": 1,
+     "peakTexMB": 54.581400871276855,
+     "liveTexMB": 36.63263289133707
+    },
+    "menu": {
+     "durationS": 5.71,
+     "rafFrames": 134,
+     "rafFps": 23.485286643181094,
+     "rafMedianMs": 50,
+     "rafP95Ms": 66.70000000000073,
+     "rafP99Ms": 83.29999999999927,
+     "droppedOver25ms": 91,
+     "longTaskCount": 38,
+     "longTaskTotalMs": 2175,
+     "inputSamples": 5,
+     "inputToFrameP50Ms": 12.400000000092405,
+     "inputToFrameP95Ms": 19.700000000089492,
+     "glassFrames": 91,
+     "glassFps": 15.948963317384175,
+     "snapshotsDrawn": 0,
+     "reblursPerFrame": 10.384615384615385,
+     "rendererCpuMedianMs": 46.2,
+     "rendererCpuP90Ms": 55.8,
+     "profiledFrames": 91,
+     "gpuSpanMedianMs": null,
+     "timedFrames": 0,
+     "bindGroupsPerFrame": 13.021978021978022,
+     "renderPassesPerFrame": 91.01098901098901,
+     "computePassesPerFrame": 5,
+     "drawsPerFrame": 83.96703296703296,
+     "capturesPerFrame": 18.923076923076923,
+     "writeBuffersPerFrame": 159.97802197802199,
+     "submitsPerFrame": 1,
+     "peakTexMB": 59.79318968454996,
+     "liveTexMB": 43.84377606709797
+    },
+    "drag": {
+     "durationS": 5.84,
+     "rafFrames": 126,
+     "rafFps": 21.55836156452118,
+     "rafMedianMs": 50,
+     "rafP95Ms": 62.475000000000364,
+     "rafP99Ms": 66.77500000000236,
+     "droppedOver25ms": 124,
+     "longTaskCount": 8,
+     "longTaskTotalMs": 450,
+     "inputSamples": 43,
+     "inputToFrameP50Ms": -4.899999999906868,
+     "inputToFrameP95Ms": 10.8600000000053,
+     "glassFrames": 125,
+     "glassFps": 21.387263456866254,
+     "snapshotsDrawn": 0,
+     "reblursPerFrame": 8.84,
+     "rendererCpuMedianMs": 40.8,
+     "rendererCpuP90Ms": 45,
+     "profiledFrames": 125,
+     "gpuSpanMedianMs": null,
+     "timedFrames": 0,
+     "bindGroupsPerFrame": 9.04,
+     "renderPassesPerFrame": 76.736,
+     "computePassesPerFrame": 5,
+     "drawsPerFrame": 74.968,
+     "capturesPerFrame": 17,
+     "writeBuffersPerFrame": 147.216,
+     "submitsPerFrame": 1,
+     "peakTexMB": 59.79318968454996,
+     "liveTexMB": 48.236575444539376
+    }
+   },
+   "errors": [],
+   "loadavg": 1.55,
+   "flags": null,
+   "position": 0
+  },
+  {
+   "arm": "baseline",
+   "query": "",
+   "run": 2,
+   "scenarios": {
+    "idle": {
+     "durationS": 4,
+     "rafFrames": 234,
+     "rafFps": 58.46053913608212,
+     "rafMedianMs": 16.699999999999818,
+     "rafP95Ms": 16.800000000000182,
+     "rafP99Ms": 33.30000000000018,
+     "droppedOver25ms": 5,
+     "longTaskCount": 0,
+     "longTaskTotalMs": 0,
+     "inputSamples": 0,
+     "inputToFrameP50Ms": null,
+     "inputToFrameP95Ms": null,
+     "glassFrames": 121,
+     "glassFps": 30.2295950233587,
+     "snapshotsDrawn": 0,
+     "reblursPerFrame": 8,
+     "rendererCpuMedianMs": 11.6,
+     "rendererCpuP90Ms": 13.2,
+     "profiledFrames": 121,
+     "gpuSpanMedianMs": null,
+     "timedFrames": 0,
+     "bindGroupsPerFrame": 2,
+     "renderPassesPerFrame": 77,
+     "computePassesPerFrame": 7,
+     "drawsPerFrame": 73,
+     "capturesPerFrame": 3,
+     "writeBuffersPerFrame": 108,
+     "submitsPerFrame": 1,
+     "peakTexMB": 51.36392084757487,
+     "liveTexMB": 42.0506960550944
+    },
+    "tabs": {
+     "durationS": 6.84,
+     "rafFrames": 154,
+     "rafFps": 22.513303315595504,
+     "rafMedianMs": 49.899999999999636,
+     "rafP95Ms": 66.70000000000073,
+     "rafP99Ms": 91.14900000000056,
+     "droppedOver25ms": 149,
+     "longTaskCount": 21,
+     "longTaskTotalMs": 1186,
+     "inputSamples": 6,
+     "inputToFrameP50Ms": 18.249999999941792,
+     "inputToFrameP95Ms": 61.824999999907504,
+     "glassFrames": 155,
+     "glassFps": 22.659493596865605,
+     "snapshotsDrawn": 0,
+     "reblursPerFrame": 8.580645161290322,
+     "rendererCpuMedianMs": 36.6,
+     "rendererCpuP90Ms": 48.8,
+     "profiledFrames": 155,
+     "gpuSpanMedianMs": null,
+     "timedFrames": 0,
+     "bindGroupsPerFrame": 22.18064516129032,
+     "renderPassesPerFrame": 78.7483870967742,
+     "computePassesPerFrame": 5.451612903225806,
+     "drawsPerFrame": 76.7741935483871,
+     "capturesPerFrame": 14.67741935483871,
+     "writeBuffersPerFrame": 151.8516129032258,
+     "submitsPerFrame": 1,
+     "peakTexMB": 55.01345634460449,
+     "liveTexMB": 36.887137095133454
+    },
+    "scroll": {
+     "durationS": 8.77,
+     "rafFrames": 328,
+     "rafFps": 37.40534622753429,
+     "rafMedianMs": 16.700000000000728,
+     "rafP95Ms": 50.099999999998545,
+     "rafP99Ms": 66.70000000000023,
+     "droppedOver25ms": 102,
+     "longTaskCount": 19,
+     "longTaskTotalMs": 1058,
+     "inputSamples": 91,
+     "inputToFrameP50Ms": 12.89999999997599,
+     "inputToFrameP95Ms": 29.19999999994252,
+     "glassFrames": 103,
+     "glassFps": 11.74619104096351,
+     "snapshotsDrawn": 0,
+     "reblursPerFrame": 8.271844660194175,
+     "rendererCpuMedianMs": 42,
+     "rendererCpuP90Ms": 50.7,
+     "profiledFrames": 103,
+     "gpuSpanMedianMs": null,
+     "timedFrames": 0,
+     "bindGroupsPerFrame": 6.495145631067961,
+     "renderPassesPerFrame": 65.57281553398059,
+     "computePassesPerFrame": 7,
+     "drawsPerFrame": 61.786407766990294,
+     "capturesPerFrame": 19,
+     "writeBuffersPerFrame": 112.45631067961165,
+     "submitsPerFrame": 1,
+     "peakTexMB": 55.01345634460449,
+     "liveTexMB": 36.61012808481851
+    },
+    "menu": {
+     "durationS": 5.75,
+     "rafFrames": 138,
+     "rafFps": 23.985400191187974,
+     "rafMedianMs": 50,
+     "rafP95Ms": 66.70000000000073,
+     "rafP99Ms": 83.4000000000001,
+     "droppedOver25ms": 93,
+     "longTaskCount": 45,
+     "longTaskTotalMs": 2466,
+     "inputSamples": 5,
+     "inputToFrameP50Ms": 11.900000000001455,
+     "inputToFrameP95Ms": 13.279999999916617,
+     "glassFrames": 93,
+     "glassFps": 16.16407404188755,
+     "snapshotsDrawn": 0,
+     "reblursPerFrame": 10.344086021505376,
+     "rendererCpuMedianMs": 47.1,
+     "rendererCpuP90Ms": 53.9,
+     "profiledFrames": 93,
+     "gpuSpanMedianMs": null,
+     "timedFrames": 0,
+     "bindGroupsPerFrame": 12.64516129032258,
+     "renderPassesPerFrame": 90.15053763440861,
+     "computePassesPerFrame": 5,
+     "drawsPerFrame": 83.31182795698925,
+     "capturesPerFrame": 18.838709677419356,
+     "writeBuffersPerFrame": 159.0752688172043,
+     "submitsPerFrame": 1,
+     "peakTexMB": 59.52779547373453,
+     "liveTexMB": 43.8062032063802
+    },
+    "drag": {
+     "durationS": 5.79,
+     "rafFrames": 121,
+     "rafFps": 20.89701742569453,
+     "rafMedianMs": 50,
+     "rafP95Ms": 66.70000000000073,
+     "rafP99Ms": 80.05999999999617,
+     "droppedOver25ms": 120,
+     "longTaskCount": 10,
+     "longTaskTotalMs": 560,
+     "inputSamples": 43,
+     "inputToFrameP50Ms": -5.100000000020373,
+     "inputToFrameP95Ms": 2.8399999999070125,
+     "glassFrames": 121,
+     "glassFps": 20.89701742569453,
+     "snapshotsDrawn": 0,
+     "reblursPerFrame": 8.84297520661157,
+     "rendererCpuMedianMs": 41.6,
+     "rendererCpuP90Ms": 46.5,
+     "profiledFrames": 121,
+     "gpuSpanMedianMs": null,
+     "timedFrames": 0,
+     "bindGroupsPerFrame": 8.983471074380166,
+     "renderPassesPerFrame": 76.64462809917356,
+     "computePassesPerFrame": 5,
+     "drawsPerFrame": 74.81818181818181,
+     "capturesPerFrame": 17,
+     "writeBuffersPerFrame": 146.69421487603304,
+     "submitsPerFrame": 1,
+     "peakTexMB": 59.52779547373453,
+     "liveTexMB": 48.23685296376545
+    }
+   },
+   "errors": [],
+   "loadavg": 1.72,
+   "flags": null,
+   "position": 0
+  },
+  {
+   "arm": "baseline",
+   "query": "",
+   "run": 3,
+   "scenarios": {
+    "idle": {
+     "durationS": 4,
+     "rafFrames": 236,
+     "rafFps": 58.95872888977647,
+     "rafMedianMs": 16.699999999999818,
+     "rafP95Ms": 16.800000000000182,
+     "rafP99Ms": 33.35379999999977,
+     "droppedOver25ms": 4,
+     "longTaskCount": 0,
+     "longTaskTotalMs": 0,
+     "inputSamples": 0,
+     "inputToFrameP50Ms": null,
+     "inputToFrameP95Ms": null,
+     "glassFrames": 121,
+     "glassFps": 30.228839812131156,
+     "snapshotsDrawn": 0,
+     "reblursPerFrame": 8,
+     "rendererCpuMedianMs": 11.9,
+     "rendererCpuP90Ms": 14,
+     "profiledFrames": 121,
+     "gpuSpanMedianMs": null,
+     "timedFrames": 0,
+     "bindGroupsPerFrame": 2,
+     "renderPassesPerFrame": 77,
+     "computePassesPerFrame": 7,
+     "drawsPerFrame": 73,
+     "capturesPerFrame": 3,
+     "writeBuffersPerFrame": 108,
+     "submitsPerFrame": 1,
+     "peakTexMB": 51.36392084757487,
+     "liveTexMB": 42.0506960550944
+    },
+    "tabs": {
+     "durationS": 6.88,
+     "rafFrames": 155,
+     "rafFps": 22.527105194314142,
+     "rafMedianMs": 49.899999999999636,
+     "rafP95Ms": 66.70000000000073,
+     "rafP99Ms": 90.9360000000004,
+     "droppedOver25ms": 150,
+     "longTaskCount": 21,
+     "longTaskTotalMs": 1204,
+     "inputSamples": 6,
+     "inputToFrameP50Ms": 35.000000000081855,
+     "inputToFrameP95Ms": 42.700000000075306,
+     "glassFrames": 156,
+     "glassFps": 22.672441356858105,
+     "snapshotsDrawn": 0,
+     "reblursPerFrame": 8.576923076923077,
+     "rendererCpuMedianMs": 37.3,
+     "rendererCpuP90Ms": 47.8,
+     "profiledFrames": 156,
+     "gpuSpanMedianMs": null,
+     "timedFrames": 0,
+     "bindGroupsPerFrame": 22.333333333333332,
+     "renderPassesPerFrame": 78.49358974358974,
+     "computePassesPerFrame": 5.416666666666667,
+     "drawsPerFrame": 76.62820512820512,
+     "capturesPerFrame": 14.679487179487179,
+     "writeBuffersPerFrame": 151.72435897435898,
+     "submitsPerFrame": 1,
+     "peakTexMB": 54.570069313049316,
+     "liveTexMB": 36.89068285624185
+    },
+    "scroll": {
+     "durationS": 8.81,
+     "rafFrames": 328,
+     "rafFps": 37.23337836150412,
+     "rafMedianMs": 16.700000000000728,
+     "rafP95Ms": 50.099999999999724,
+     "rafP99Ms": 66.69999999999975,
+     "droppedOver25ms": 104,
+     "longTaskCount": 13,
+     "longTaskTotalMs": 728,
+     "inputSamples": 91,
+     "inputToFrameP50Ms": 13.000000000047294,
+     "inputToFrameP95Ms": 28.30000000000109,
+     "glassFrames": 105,
+     "glassFps": 11.919221731579064,
+     "snapshotsDrawn": 0,
+     "reblursPerFrame": 8.304761904761905,
+     "rendererCpuMedianMs": 42.2,
+     "rendererCpuP90Ms": 48.7,
+     "profiledFrames": 105,
+     "gpuSpanMedianMs": null,
+     "timedFrames": 0,
+     "bindGroupsPerFrame": 7.019047619047619,
+     "renderPassesPerFrame": 66.17142857142858,
+     "computePassesPerFrame": 7,
+     "drawsPerFrame": 62.333333333333336,
+     "capturesPerFrame": 19,
+     "writeBuffersPerFrame": 113.47619047619048,
+     "submitsPerFrame": 1,
+     "peakTexMB": 54.570069313049316,
+     "liveTexMB": 36.61951796213785
+    },
+    "menu": {
+     "durationS": 5.74,
+     "rafFrames": 136,
+     "rafFps": 23.681415312820953,
+     "rafMedianMs": 49.900000000001455,
+     "rafP95Ms": 66.70000000000073,
+     "rafP99Ms": 83.38949999999822,
+     "droppedOver25ms": 94,
+     "longTaskCount": 36,
+     "longTaskTotalMs": 2052,
+     "inputSamples": 5,
+     "inputToFrameP50Ms": 11.60000000002401,
+     "inputToFrameP95Ms": 23.1440000000337,
+     "glassFrames": 94,
+     "glassFps": 16.368037054449776,
+     "snapshotsDrawn": 0,
+     "reblursPerFrame": 10.361702127659575,
+     "rendererCpuMedianMs": 45.8,
+     "rendererCpuP90Ms": 55.7,
+     "profiledFrames": 94,
+     "gpuSpanMedianMs": null,
+     "timedFrames": 0,
+     "bindGroupsPerFrame": 12.25531914893617,
+     "renderPassesPerFrame": 90.26595744680851,
+     "computePassesPerFrame": 5,
+     "drawsPerFrame": 83.31914893617021,
+     "capturesPerFrame": 18.882978723404257,
+     "writeBuffersPerFrame": 158.80851063829786,
+     "submitsPerFrame": 1,
+     "peakTexMB": 58.163565317789704,
+     "liveTexMB": 43.744889577229806
+    },
+    "drag": {
+     "durationS": 5.91,
+     "rafFrames": 124,
+     "rafFps": 20.97961255392945,
+     "rafMedianMs": 50,
+     "rafP95Ms": 64.12500000000209,
+     "rafP99Ms": 79.48200000000318,
+     "droppedOver25ms": 123,
+     "longTaskCount": 12,
+     "longTaskTotalMs": 694,
+     "inputSamples": 43,
+     "inputToFrameP50Ms": -6.19999999990614,
+     "inputToFrameP95Ms": 6.540000000051441,
+     "glassFrames": 124,
+     "glassFps": 20.97961255392945,
+     "snapshotsDrawn": 0,
+     "reblursPerFrame": 8.862903225806452,
+     "rendererCpuMedianMs": 41.4,
+     "rendererCpuP90Ms": 47.8,
+     "profiledFrames": 124,
+     "gpuSpanMedianMs": null,
+     "timedFrames": 0,
+     "bindGroupsPerFrame": 9.17741935483871,
+     "renderPassesPerFrame": 76.99193548387096,
+     "computePassesPerFrame": 5,
+     "drawsPerFrame": 75.2258064516129,
+     "capturesPerFrame": 17,
+     "writeBuffersPerFrame": 147.5483870967742,
+     "submitsPerFrame": 1,
+     "peakTexMB": 58.163565317789704,
+     "liveTexMB": 48.22857697804768
+    }
+   },
+   "errors": [],
+   "loadavg": 1.7,
+   "flags": null,
+   "position": 0
+  },
+  {
+   "arm": "baseline",
+   "query": "",
+   "run": 4,
+   "scenarios": {
+    "idle": {
+     "durationS": 4,
+     "rafFrames": 234,
+     "rafFps": 58.46053913608212,
+     "rafMedianMs": 16.699999999999818,
+     "rafP95Ms": 16.800000000000182,
+     "rafP99Ms": 33.30000000000018,
+     "droppedOver25ms": 5,
+     "longTaskCount": 0,
+     "longTaskTotalMs": 0,
+     "inputSamples": 0,
+     "inputToFrameP50Ms": null,
+     "inputToFrameP95Ms": null,
+     "glassFrames": 120,
+     "glassFps": 29.979763659529294,
+     "snapshotsDrawn": 0,
+     "reblursPerFrame": 8,
+     "rendererCpuMedianMs": 12.1,
+     "rendererCpuP90Ms": 14,
+     "profiledFrames": 120,
+     "gpuSpanMedianMs": null,
+     "timedFrames": 0,
+     "bindGroupsPerFrame": 2,
+     "renderPassesPerFrame": 77,
+     "computePassesPerFrame": 7,
+     "drawsPerFrame": 73,
+     "capturesPerFrame": 3,
+     "writeBuffersPerFrame": 108,
+     "submitsPerFrame": 1,
+     "peakTexMB": 51.36392084757487,
+     "liveTexMB": 42.0506960550944
+    },
+    "tabs": {
+     "durationS": 6.9,
+     "rafFrames": 155,
+     "rafFps": 22.47842796026394,
+     "rafMedianMs": 49.899999999999636,
+     "rafP95Ms": 66.70000000000073,
+     "rafP99Ms": 83.39999999999964,
+     "droppedOver25ms": 150,
+     "longTaskCount": 22,
+     "longTaskTotalMs": 1222,
+     "inputSamples": 6,
+     "inputToFrameP50Ms": 39.70000000003529,
+     "inputToFrameP95Ms": 48.1500000000583,
+     "glassFrames": 156,
+     "glassFps": 22.62345007613661,
+     "snapshotsDrawn": 0,
+     "reblursPerFrame": 8.634615384615385,
+     "rendererCpuMedianMs": 36.3,
+     "rendererCpuP90Ms": 47.8,
+     "profiledFrames": 156,
+     "gpuSpanMedianMs": null,
+     "timedFrames": 0,
+     "bindGroupsPerFrame": 22.42948717948718,
+     "renderPassesPerFrame": 79.38461538461539,
+     "computePassesPerFrame": 5.448717948717949,
+     "drawsPerFrame": 77.43589743589743,
+     "capturesPerFrame": 14.692307692307692,
+     "writeBuffersPerFrame": 152.76923076923077,
+     "submitsPerFrame": 1,
+     "peakTexMB": 54.585880279541016,
+     "liveTexMB": 36.877426783243806
+    },
+    "scroll": {
+     "durationS": 8.81,
+     "rafFrames": 326,
+     "rafFps": 37.01012669724344,
+     "rafMedianMs": 16.700000000000728,
+     "rafP95Ms": 50.09999999999991,
+     "rafP99Ms": 66.70000000000073,
+     "droppedOver25ms": 103,
+     "longTaskCount": 16,
+     "longTaskTotalMs": 883,
+     "inputSamples": 91,
+     "inputToFrameP50Ms": 13.10000000002401,
+     "inputToFrameP95Ms": 30.90000000001055,
+     "glassFrames": 104,
+     "glassFps": 11.80691158439668,
+     "snapshotsDrawn": 0,
+     "reblursPerFrame": 8.307692307692308,
+     "rendererCpuMedianMs": 44,
+     "rendererCpuP90Ms": 49.4,
+     "profiledFrames": 104,
+     "gpuSpanMedianMs": null,
+     "timedFrames": 0,
+     "bindGroupsPerFrame": 6.5673076923076925,
+     "renderPassesPerFrame": 66.13461538461539,
+     "computePassesPerFrame": 7,
+     "drawsPerFrame": 62.25961538461539,
+     "capturesPerFrame": 19,
+     "writeBuffersPerFrame": 113.23076923076923,
+     "submitsPerFrame": 1,
+     "peakTexMB": 54.585880279541016,
+     "liveTexMB": 36.60826555887857
+    },
+    "menu": {
+     "durationS": 5.77,
+     "rafFrames": 136,
+     "rafFps": 23.58122518336165,
+     "rafMedianMs": 50,
+     "rafP95Ms": 66.70000000000073,
+     "rafP99Ms": 83.29999999999927,
+     "droppedOver25ms": 94,
+     "longTaskCount": 41,
+     "longTaskTotalMs": 2296,
+     "inputSamples": 5,
+     "inputToFrameP50Ms": 9.400000000092405,
+     "inputToFrameP95Ms": 12.491200000050593,
+     "glassFrames": 94,
+     "glassFps": 16.298787994382316,
+     "snapshotsDrawn": 0,
+     "reblursPerFrame": 10.382978723404255,
+     "rendererCpuMedianMs": 46.7,
+     "rendererCpuP90Ms": 55.6,
+     "profiledFrames": 94,
+     "gpuSpanMedianMs": null,
+     "timedFrames": 0,
+     "bindGroupsPerFrame": 12.808510638297872,
+     "renderPassesPerFrame": 90.77659574468085,
+     "computePassesPerFrame": 5,
+     "drawsPerFrame": 83.93617021276596,
+     "capturesPerFrame": 18.851063829787233,
+     "writeBuffersPerFrame": 160.04255319148936,
+     "submitsPerFrame": 1,
+     "peakTexMB": 58.16589895884195,
+     "liveTexMB": 43.8134463628133
+    },
+    "drag": {
+     "durationS": 5.59,
+     "rafFrames": 123,
+     "rafFps": 21.99334835318108,
+     "rafMedianMs": 50,
+     "rafP95Ms": 64.94999999999914,
+     "rafP99Ms": 66.70000000000357,
+     "droppedOver25ms": 122,
+     "longTaskCount": 6,
+     "longTaskTotalMs": 366,
+     "inputSamples": 43,
+     "inputToFrameP50Ms": -5.19999999990614,
+     "inputToFrameP95Ms": 5.180000000094511,
+     "glassFrames": 123,
+     "glassFps": 21.99334835318108,
+     "snapshotsDrawn": 0,
+     "reblursPerFrame": 8.869918699186991,
+     "rendererCpuMedianMs": 39.8,
+     "rendererCpuP90Ms": 44.5,
+     "profiledFrames": 123,
+     "gpuSpanMedianMs": null,
+     "timedFrames": 0,
+     "bindGroupsPerFrame": 9.24390243902439,
+     "renderPassesPerFrame": 77.0650406504065,
+     "computePassesPerFrame": 5,
+     "drawsPerFrame": 75.3089430894309,
+     "capturesPerFrame": 17,
+     "writeBuffersPerFrame": 147.8130081300813,
+     "submitsPerFrame": 1,
+     "peakTexMB": 58.16589895884195,
+     "liveTexMB": 48.231735547383614
+    }
+   },
+   "errors": [],
+   "loadavg": 1.49,
+   "flags": null,
+   "position": 0
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+{
+  "name": "new-architecture",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  },
+  "workspaces": [
+    "packages/*",
+    "ios-26-ui-showcase",
+    "new-arch-implement-flag-system",
+    "reports/phase-4-evidence"
+  ],
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "npm run build -w @new-arch/perf-core",
+    "build:showcase": "npm run build -w ios-26-ui-showcase",
+    "build:lab": "npm run build -w new-arch-flag-lab",
+    "build:report": "npm run build -w @new-arch/phase4-report",
+    "build:all": "npm run typecheck && npm run build:showcase && npm run build:lab && npm run build:report",
+    "bench:variant": "bash bench/build-variant.sh"
+  },
+  "devDependencies": {
+    "@webgpu/types": "^0.1.74",
+    "typescript": "5.9.3",
+    "vitest": "^4.1.12"
+  }
+}

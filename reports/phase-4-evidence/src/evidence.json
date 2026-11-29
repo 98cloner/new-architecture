@@ -1,0 +1,581 @@
+{
+ "env": {
+  "node": "v20.20.2",
+  "cpus": 2,
+  "cpuModel": "Intel(R) Xeon(R) Processor @ 2.60GHz",
+  "totalMemMB": 1983,
+  "platform": "linux 6.1.189+",
+  "date": "2026-11-29T12:57:20.250Z",
+  "commit": "ac36af5",
+  "dirty": true,
+  "browser": "159.0.8154.6",
+  "adapter": {
+   "description": "SwiftShader Device (Subzero)",
+   "architecture": "swiftshader",
+   "features": 21
+  }
+ },
+ "runs": 5,
+ "rows": [
+  {
+   "scenario": "idle",
+   "metric": "bindGroupsPerFrame",
+   "on": 2,
+   "onRange": [
+    2,
+    2
+   ],
+   "off": 87,
+   "offRange": [
+    87,
+    87
+   ],
+   "rel": 42.5,
+   "verdict": "regresses"
+  },
+  {
+   "scenario": "idle",
+   "metric": "rendererCpuMedianMs",
+   "on": 12.3,
+   "onRange": [
+    12,
+    12.7
+   ],
+   "off": 12.4,
+   "offRange": [
+    12,
+    12.5
+   ],
+   "rel": 0.00813008130081298,
+   "verdict": "no detectable difference"
+  },
+  {
+   "scenario": "idle",
+   "metric": "rendererCpuP90Ms",
+   "on": 14.6,
+   "onRange": [
+    13.9,
+    14.9
+   ],
+   "off": 14.3,
+   "offRange": [
+    13.5,
+    14.6
+   ],
+   "rel": -0.020547945205479378,
+   "verdict": "no detectable difference"
+  },
+  {
+   "scenario": "idle",
+   "metric": "rafP95Ms",
+   "on": 16.800000000000182,
+   "onRange": [
+    16.800000000000182,
+    16.800000000000182
+   ],
+   "off": 16.799999999999592,
+   "offRange": [
+    16.700000000000728,
+    16.800000000000182
+   ],
+   "rel": -3.5104194683385525e-14,
+   "verdict": "no detectable difference"
+  },
+  {
+   "scenario": "idle",
+   "metric": "longTaskTotalMs",
+   "on": 0,
+   "onRange": [
+    0,
+    0
+   ],
+   "off": 0,
+   "offRange": [
+    0,
+    50
+   ],
+   "rel": 0,
+   "verdict": "inconclusive (high run-to-run variability)"
+  },
+  {
+   "scenario": "idle",
+   "metric": "renderPassesPerFrame",
+   "on": 77,
+   "onRange": [
+    77,
+    77
+   ],
+   "off": 77,
+   "offRange": [
+    77,
+    77
+   ],
+   "rel": 0,
+   "verdict": "no detectable difference"
+  },
+  {
+   "scenario": "idle",
+   "metric": "peakTexMB",
+   "on": 51.36392084757487,
+   "onRange": [
+    51.28033320109049,
+    51.36392084757487
+   ],
+   "off": 51.36392084757487,
+   "offRange": [
+    51.36392084757487,
+    51.36392084757487
+   ],
+   "rel": 0,
+   "verdict": "no detectable difference"
+  },
+  {
+   "scenario": "tabs",
+   "metric": "bindGroupsPerFrame",
+   "on": 22.19871794871795,
+   "onRange": [
+    21.625,
+    22.79605263157895
+   ],
+   "off": 89.01923076923077,
+   "offRange": [
+    87.98692810457516,
+    89.31818181818181
+   ],
+   "rel": 3.0101068437770717,
+   "verdict": "regresses"
+  },
+  {
+   "scenario": "tabs",
+   "metric": "rendererCpuMedianMs",
+   "on": 38.8,
+   "onRange": [
+    37,
+    40.3
+   ],
+   "off": 37.2,
+   "offRange": [
+    36.7,
+    39.8
+   ],
+   "rel": -0.04123711340206171,
+   "verdict": "no detectable difference"
+  },
+  {
+   "scenario": "tabs",
+   "metric": "rendererCpuP90Ms",
+   "on": 48.5,
+   "onRange": [
+    47.7,
+    51.3
+   ],
+   "off": 48.4,
+   "offRange": [
+    46.1,
+    62.4
+   ],
+   "rel": -0.002061855670103122,
+   "verdict": "no detectable difference"
+  },
+  {
+   "scenario": "tabs",
+   "metric": "rafP95Ms",
+   "on": 66.69999999999982,
+   "onRange": [
+    66.60000000000036,
+    83.28999999999942
+   ],
+   "off": 66.70000000000073,
+   "offRange": [
+    66.60000000000036,
+    83.30000000000109
+   ],
+   "rel": 1.3635602725231346e-14,
+   "verdict": "no detectable difference"
+  },
+  {
+   "scenario": "tabs",
+   "metric": "longTaskTotalMs",
+   "on": 1174,
+   "onRange": [
+    1145,
+    2080
+   ],
+   "off": 1357,
+   "offRange": [
+    832,
+    3080
+   ],
+   "rel": 0.15587734241908008,
+   "verdict": "inconclusive (high run-to-run variability)"
+  },
+  {
+   "scenario": "tabs",
+   "metric": "renderPassesPerFrame",
+   "on": 78.96621621621621,
+   "onRange": [
+    78.775,
+    79.11805555555556
+   ],
+   "off": 79.71794871794872,
+   "offRange": [
+    78.6470588235294,
+    80.00636942675159
+   ],
+   "rel": 0.009519672307385192,
+   "verdict": "no detectable difference"
+  },
+  {
+   "scenario": "tabs",
+   "metric": "peakTexMB",
+   "on": 54.9241418838501,
+   "onRange": [
+    54.562368392944336,
+    55.01117706298828
+   ],
+   "off": 54.571311950683594,
+   "offRange": [
+    54.55310535430908,
+    55.02950572967529
+   ],
+   "rel": -0.006423949852737709,
+   "verdict": "no detectable difference"
+  },
+  {
+   "scenario": "scroll",
+   "metric": "bindGroupsPerFrame",
+   "on": 6.528846153846154,
+   "onRange": [
+    6.216981132075472,
+    7.63
+   ],
+   "off": 76.1470588235294,
+   "offRange": [
+    75.28421052631579,
+    76.64077669902913
+   ],
+   "rel": 10.663172485489039,
+   "verdict": "regresses"
+  },
+  {
+   "scenario": "scroll",
+   "metric": "rendererCpuMedianMs",
+   "on": 43.6,
+   "onRange": [
+    42.5,
+    46.1
+   ],
+   "off": 43.7,
+   "offRange": [
+    42.7,
+    47.2
+   ],
+   "rel": 0.002293577981651409,
+   "verdict": "no detectable difference"
+  },
+  {
+   "scenario": "scroll",
+   "metric": "rendererCpuP90Ms",
+   "on": 49.4,
+   "onRange": [
+    48.5,
+    55.5
+   ],
+   "off": 49.6,
+   "offRange": [
+    49,
+    59.4
+   ],
+   "rel": 0.004048582995951474,
+   "verdict": "no detectable difference"
+  },
+  {
+   "scenario": "scroll",
+   "metric": "rafP95Ms",
+   "on": 50.100000000000364,
+   "onRange": [
+    50.000000000001364,
+    64.85999999999984
+   ],
+   "off": 50.10000000000218,
+   "offRange": [
+    50.099999999998545,
+    66.69999999999973
+   ],
+   "rel": 3.6307173723469924e-14,
+   "verdict": "no detectable difference"
+  },
+  {
+   "scenario": "scroll",
+   "metric": "longTaskTotalMs",
+   "on": 717,
+   "onRange": [
+    660,
+    2049
+   ],
+   "off": 1045,
+   "offRange": [
+    969,
+    2347
+   ],
+   "rel": 0.45746164574616455,
+   "verdict": "inconclusive (high run-to-run variability)"
+  },
+  {
+   "scenario": "scroll",
+   "metric": "renderPassesPerFrame",
+   "on": 66.27835051546391,
+   "onRange": [
+    65.94339622641509,
+    66.65
+   ],
+   "off": 65.96078431372548,
+   "offRange": [
+    65.09473684210526,
+    66.57281553398059
+   ],
+   "rel": -0.004791401706117232,
+   "verdict": "no detectable difference"
+  },
+  {
+   "scenario": "scroll",
+   "metric": "peakTexMB",
+   "on": 54.9241418838501,
+   "onRange": [
+    54.562368392944336,
+    55.01117706298828
+   ],
+   "off": 54.571311950683594,
+   "offRange": [
+    54.55310535430908,
+    55.02950572967529
+   ],
+   "rel": -0.006423949852737709,
+   "verdict": "no detectable difference"
+  },
+  {
+   "scenario": "menu",
+   "metric": "bindGroupsPerFrame",
+   "on": 12.559139784946236,
+   "onRange": [
+    12.25531914893617,
+    12.931034482758621
+   ],
+   "off": 94.07954545454545,
+   "offRange": [
+    93.95604395604396,
+    94.24175824175825
+   ],
+   "rel": 6.490922711706102,
+   "verdict": "regresses"
+  },
+  {
+   "scenario": "menu",
+   "metric": "rendererCpuMedianMs",
+   "on": 47.1,
+   "onRange": [
+    45.7,
+    49.6
+   ],
+   "off": 47.5,
+   "offRange": [
+    46.9,
+    48.3
+   ],
+   "rel": 0.008492569002123113,
+   "verdict": "no detectable difference"
+  },
+  {
+   "scenario": "menu",
+   "metric": "rendererCpuP90Ms",
+   "on": 55.7,
+   "onRange": [
+    54.7,
+    57.5
+   ],
+   "off": 56.9,
+   "offRange": [
+    54,
+    58.4
+   ],
+   "rel": 0.02154398563734283,
+   "verdict": "no detectable difference"
+  },
+  {
+   "scenario": "menu",
+   "metric": "rafP95Ms",
+   "on": 66.70000000000073,
+   "onRange": [
+    66.70000000000073,
+    66.70000000000073
+   ],
+   "off": 66.70000000000073,
+   "offRange": [
+    66.70000000000073,
+    70.85000000000036
+   ],
+   "rel": 0,
+   "verdict": "no detectable difference"
+  },
+  {
+   "scenario": "menu",
+   "metric": "longTaskTotalMs",
+   "on": 2522,
+   "onRange": [
+    2035,
+    3409
+   ],
+   "off": 2760,
+   "offRange": [
+    2561,
+    2963
+   ],
+   "rel": 0.0943695479777954,
+   "verdict": "no detectable difference"
+  },
+  {
+   "scenario": "menu",
+   "metric": "renderPassesPerFrame",
+   "on": 90.61290322580645,
+   "onRange": [
+    89.79787234042553,
+    90.64835164835165
+   ],
+   "off": 90.3409090909091,
+   "offRange": [
+    90.12087912087912,
+    90.62637362637362
+   ],
+   "rel": -0.0030017152658661454,
+   "verdict": "no detectable difference"
+  },
+  {
+   "scenario": "menu",
+   "metric": "peakTexMB",
+   "on": 58.19450251261392,
+   "onRange": [
+    58.144583384195954,
+    59.540834108988435
+   ],
+   "off": 59.534934679667145,
+   "offRange": [
+    58.73204962412515,
+    59.77771727244058
+   ],
+   "rel": 0.023033656259243352,
+   "verdict": "no detectable difference"
+  },
+  {
+   "scenario": "drag",
+   "metric": "bindGroupsPerFrame",
+   "on": 9.074380165289256,
+   "onRange": [
+    9.05691056910569,
+    9.120967741935484
+   ],
+   "off": 85.02439024390245,
+   "offRange": [
+    84.6694214876033,
+    85.34710743801652
+   ],
+   "rel": 8.369718779155006,
+   "verdict": "regresses"
+  },
+  {
+   "scenario": "drag",
+   "metric": "rendererCpuMedianMs",
+   "on": 42.3,
+   "onRange": [
+    41.7,
+    42.5
+   ],
+   "off": 41.5,
+   "offRange": [
+    41.1,
+    42.9
+   ],
+   "rel": -0.018912529550827357,
+   "verdict": "no detectable difference"
+  },
+  {
+   "scenario": "drag",
+   "metric": "rendererCpuP90Ms",
+   "on": 49.4,
+   "onRange": [
+    48.5,
+    50
+   ],
+   "off": 46.8,
+   "offRange": [
+    44.5,
+    50.5
+   ],
+   "rel": -0.05263157894736845,
+   "verdict": "no detectable difference"
+  },
+  {
+   "scenario": "drag",
+   "metric": "rafP95Ms",
+   "on": 66.69999999999709,
+   "onRange": [
+    66.67999999999884,
+    66.70000000000036
+   ],
+   "off": 66.59999999999854,
+   "offRange": [
+    64.94999999999914,
+    66.70000000000073
+   ],
+   "rel": -0.0014992503747908422,
+   "verdict": "no detectable difference"
+  },
+  {
+   "scenario": "drag",
+   "metric": "longTaskTotalMs",
+   "on": 866,
+   "onRange": [
+    812,
+    1136
+   ],
+   "off": 555,
+   "offRange": [
+    287,
+    1167
+   ],
+   "rel": -0.35912240184757505,
+   "verdict": "inconclusive (high run-to-run variability)"
+  },
+  {
+   "scenario": "drag",
+   "metric": "renderPassesPerFrame",
+   "on": 76.79674796747967,
+   "onRange": [
+    76.66115702479338,
+    76.9758064516129
+   ],
+   "off": 76.79674796747967,
+   "offRange": [
+    76.42148760330579,
+    77.14049586776859
+   ],
+   "rel": 0,
+   "verdict": "no detectable difference"
+  },
+  {
+   "scenario": "drag",
+   "metric": "peakTexMB",
+   "on": 58.19450251261392,
+   "onRange": [
+    58.144583384195954,
+    59.540834108988435
+   ],
+   "off": 59.534934679667145,
+   "offRange": [
+    58.73204962412515,
+    59.77771727244058
+   ],
+   "rel": 0.023033656259243352,
+   "verdict": "no detectable difference"
+  }
+ ]
+}

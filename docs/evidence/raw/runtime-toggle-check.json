@@ -1,0 +1,21 @@
+{
+ "initial": {
+  "req": true,
+  "eff": false,
+  "why": "not-implemented"
+ },
+ "cacheOn": {
+  "frames": 73,
+  "bgPerFrame": 2
+ },
+ "cacheOff": {
+  "frames": 78,
+  "bgPerFrame": 87
+ },
+ "restored": {
+  "frames": 93,
+  "bgPerFrame": 3.02
+ },
+ "afterReset": true,
+ "errors": []
+}

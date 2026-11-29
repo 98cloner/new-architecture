@@ -1,0 +1,16 @@
+{
+ "date": "2026-11-29T12:53:16.510Z",
+ "files": [
+  "fallback-light-dashboard.png",
+  "fallback-light-workflows.png",
+  "fallback-light-applications.png",
+  "fallback-light-lab.png",
+  "fallback-dark-dashboard.png",
+  "fallback-dark-workflows.png",
+  "fallback-dark-applications.png",
+  "fallback-dark-lab.png"
+ ],
+ "browser": "159.0.8154.6",
+ "canvasPathCapture": "FAILED: page.waitForFunction: Timeout 8000ms exceeded.",
+ "fallbackActive": true
+}

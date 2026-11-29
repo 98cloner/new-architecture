@@ -4,8 +4,8 @@
  * The same model class runs on the main thread and, as a replica, inside the render Worker (Phase 3.1). The main
  * thread only ships `packDirty()` records (a handful of floats per changed object) — never the whole tree.
  */
-import { DirtyFlag, DirtyTracker, type DirtyBits } from '../perf/dirty';
-import type { Bounds } from '../perf/damage';
+import { DirtyFlag, DirtyTracker, type DirtyBits } from '@new-arch/perf-core';
+import type { Bounds } from '@new-arch/perf-core';
 
 export type CaptureRole = 'sharp' | 'backdrop';
 

@@ -1,18 +1,26 @@
 import { useRef, useState } from 'react';
 import { DEFAULT_SCENE, PHASES, runEquivalence, runPhase, runProfile, type PhaseSpec, type ProfileReport, type RunResult } from '../lab/bench';
 import { runDomBench, type DomBenchResult } from '../lab/dom-bench';
+import type { SceneInit } from '../lab/model';
 import reference from '../data/reference.json';
+
+interface RunSetup {
+  frames: number;
+  warmup: number;
+  scene: SceneInit;
+}
 
 interface PhaseRows {
   phase: { id: string; title: string; note?: string };
   rows: { scenario: { id: string; label?: string }; before: RunResult; after: RunResult }[];
+  runSetup?: RunSetup;
 }
 
 const SCENARIO_LABEL: Record<string, string> = {
   idle: 'بی‌حرکت',
   one: '۱ شیشه حرکت می‌کند',
   five: '۵ شیشه',
-  all: 'همهٔ ۲۴ شیشه',
+  all: 'همهٔ شیشه‌ها',
   recapture: 'بازکپچر ۳ لایه',
 };
 
@@ -40,7 +48,7 @@ function Cell({ b, a, d = 2, lower, unit = '' }: { b: number; a: number; d?: num
   );
 }
 
-function PhaseTable({ data }: { data: PhaseRows }) {
+function PhaseTable({ data, glassCount = 24 }: { data: PhaseRows; glassCount?: number }) {
   return (
     <div className="overflow-x-auto rounded-2xl border border-white/10 bg-white/[0.04]">
       <div className="border-b border-white/10 px-4 py-3">
@@ -65,7 +73,7 @@ function PhaseTable({ data }: { data: PhaseRows }) {
         <tbody>
           {data.rows.map(({ scenario, before, after }) => (
             <tr key={scenario.id} className="border-t border-white/5">
-              <td className="px-3 py-2 text-slate-200">{SCENARIO_LABEL[scenario.id] ?? scenario.id}</td>
+              <td className="px-3 py-2 text-slate-200">{scenario.id === 'all' ? `همهٔ ${glassCount} شیشه` : SCENARIO_LABEL[scenario.id] ?? scenario.id}</td>
               <Cell b={before.fps} a={after.fps} d={1} lower={false} />
               <Cell b={before.encodeMs} a={after.encodeMs} lower />
               <Cell b={before.mainMs} a={after.mainMs} lower />
@@ -142,7 +150,10 @@ export function Bench() {
   const [live, setLive] = useState<Record<string, PhaseRows>>({});
   const [dom, setDom] = useState<DomBenchResult[] | null>(null);
   const [eq, setEq] = useState<{ maxChannelDiff: number; differingPct: number; pixels: number } | null>(null);
+  const [eqSetup, setEqSetup] = useState<RunSetup | null>(null);
   const [prof, setProf] = useState<ProfileReport | null>(null);
+  const [profileSetup, setProfileSetup] = useState<RunSetup | null>(null);
+  const [runNotes, setRunNotes] = useState('');
   const domHost = useRef<HTMLDivElement>(null);
   const ref = reference as unknown as {
     env1: Record<string, string | number>;
@@ -154,7 +165,68 @@ export function Bench() {
     profile: ProfileReport;
   };
 
-  const opts = () => ({ frames, warmup: Math.max(4, Math.round(frames / 6)), scene: { ...DEFAULT_SCENE, dpr, glassCount: glass, present }, onProgress: setBusy });
+  const selectedSetup = (): RunSetup => ({
+    frames,
+    warmup: Math.max(4, Math.round(frames / 6)),
+    scene: { ...DEFAULT_SCENE, dpr, glassCount: glass, present },
+  });
+  const opts = () => ({ ...selectedSetup(), onProgress: setBusy });
+  const hasResults = Object.keys(live).length > 0 || !!dom || !!eq || !!prof;
+
+  const downloadResults = async () => {
+    let adapter: Record<string, unknown> | null = null;
+    try {
+      const gpuAdapter = await navigator.gpu?.requestAdapter({ powerPreference: 'high-performance' });
+      if (gpuAdapter) {
+        const info = gpuAdapter.info ?? {};
+        adapter = {
+          description: info.description ?? '',
+          vendor: info.vendor ?? '',
+          architecture: info.architecture ?? '',
+          device: info.device ?? '',
+          isFallbackAdapter: gpuAdapter.isFallbackAdapter ?? null,
+          features: [...gpuAdapter.features].sort(),
+        };
+      }
+    } catch (e) {
+      adapter = { error: String((e as Error).message ?? e) };
+    }
+
+    const exportedAt = new Date();
+    const payload = {
+      schemaVersion: 1,
+      source: 'new-arch-implement-flag-system/src/lab/bench.ts',
+      exportedAt: exportedAt.toISOString(),
+      environment: {
+        userAgent: navigator.userAgent,
+        platform: navigator.platform,
+        language: navigator.language,
+        hardwareConcurrency: navigator.hardwareConcurrency ?? null,
+        viewport: { width: window.innerWidth, height: window.innerHeight },
+        devicePixelRatio: window.devicePixelRatio,
+        adapter,
+      },
+      configAtExport: selectedSetup(),
+      notes: runNotes.trim() || null,
+      throttlingNote: 'CPU/GPU throttling is not detectable by this page; record it in notes.',
+      results: {
+        phases: live,
+        dom: dom ? { setup: { frames: 90, scene: { width: 430, height: 932, glassCount: 24 } }, rows: dom } : null,
+        visualEquivalence: eq ? { setup: eqSetup, result: eq } : null,
+        gpuProfile: prof ? { setup: profileSetup, result: prof } : null,
+      },
+    };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const anchor = document.createElement('a');
+    anchor.href = url;
+    anchor.download = `flag-lab-results-${exportedAt.toISOString().replace(/[:.]/g, '-')}.json`;
+    document.body.append(anchor);
+    anchor.click();
+    anchor.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+  };
+
   const guard = async (label: string, fn: () => Promise<void>) => {
     if (busy) return;
     setError('');
@@ -167,8 +239,9 @@ export function Bench() {
     setBusy('');
   };
   const doPhase = (p: PhaseSpec) => guard(p.title, async () => {
-    const r = await runPhase(p, opts());
-    setLive((s) => ({ ...s, [p.id]: { phase: p, rows: r.rows } }));
+    const runSetup = selectedSetup();
+    const r = await runPhase(p, { ...runSetup, onProgress: setBusy });
+    setLive((s) => ({ ...s, [p.id]: { phase: p, rows: r.rows, runSetup } }));
   });
 
   return (
@@ -179,15 +252,32 @@ export function Bench() {
           <label className="flex items-center gap-2">DPR<select className="rounded bg-black/40 px-2 py-1" value={dpr} onChange={(e) => setDpr(+e.target.value)}>{[1, 2, 3].map((n) => <option key={n}>{n}</option>)}</select></label>
           <label className="flex items-center gap-2">شیشه‌ها<select className="rounded bg-black/40 px-2 py-1" value={glass} onChange={(e) => setGlass(+e.target.value)}>{[20, 24, 48].map((n) => <option key={n}>{n}</option>)}</select></label>
           <label className="flex items-center gap-2"><input type="checkbox" className="accent-sky-500" checked={present} onChange={(e) => setPresent(e.target.checked)} />Present روی Canvas</label>
+          <label className="flex min-w-[260px] flex-1 items-center gap-2">یادداشت اجرا<input className="min-w-0 flex-1 rounded bg-black/40 px-2 py-1 text-slate-100 placeholder:text-slate-500" value={runNotes} onChange={(e) => setRunNotes(e.target.value)} placeholder="مثلاً CPU throttling: 6×" /></label>
         </div>
         <div className="mt-4 flex flex-wrap gap-2">
           {PHASES.map((p) => (
             <button key={p.id} disabled={!!busy} onClick={() => doPhase(p)} className="rounded-full bg-sky-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-sky-500 disabled:opacity-40">{p.title.split('—')[0]!.trim()}</button>
           ))}
-          <button disabled={!!busy} onClick={() => guard('اجرای همه', async () => { for (const p of PHASES) { const r = await runPhase(p, opts()); setLive((s) => ({ ...s, [p.id]: { phase: p, rows: r.rows } })); } })} className="rounded-full bg-emerald-600 px-4 py-2 text-sm font-medium text-white hover:bg-emerald-500 disabled:opacity-40">اجرای همه</button>
-          <button disabled={!!busy} onClick={() => guard('هم‌ارزی بصری', async () => setEq(await runEquivalence(opts())))} className="rounded-full bg-white/10 px-4 py-2 text-sm text-slate-100 hover:bg-white/20 disabled:opacity-40">هم‌ارزی بصری</button>
+          <button disabled={!!busy} onClick={() => guard('اجرای همه', async () => {
+            const runSetup = selectedSetup();
+            const runOptions = { ...runSetup, onProgress: setBusy };
+            for (const p of PHASES) {
+              const r = await runPhase(p, runOptions);
+              setLive((s) => ({ ...s, [p.id]: { phase: p, rows: r.rows, runSetup } }));
+            }
+          })} className="rounded-full bg-emerald-600 px-4 py-2 text-sm font-medium text-white hover:bg-emerald-500 disabled:opacity-40">اجرای همه</button>
+          <button disabled={!!busy} onClick={() => guard('هم‌ارزی بصری', async () => {
+            const setup = selectedSetup();
+            setEq(await runEquivalence({ ...setup, onProgress: setBusy }));
+            setEqSetup(setup);
+          })} className="rounded-full bg-white/10 px-4 py-2 text-sm text-slate-100 hover:bg-white/20 disabled:opacity-40">هم‌ارزی بصری</button>
           <button disabled={!!busy} onClick={() => guard('فاز ۲ DOM', async () => { const h = domHost.current!; const l = await runDomBench(h, 'legacy'); const b = await runDomBench(h, 'batched'); setDom([l, b]); })} className="rounded-full bg-white/10 px-4 py-2 text-sm text-slate-100 hover:bg-white/20 disabled:opacity-40">فاز ۲ (DOM)</button>
-          <button disabled={!!busy} onClick={() => guard('پروفایل GPU', async () => setProf(await runProfile(opts())))} className="rounded-full bg-white/10 px-4 py-2 text-sm text-slate-100 hover:bg-white/20 disabled:opacity-40">پروفایل GPUQuerySet</button>
+          <button disabled={!!busy} onClick={() => guard('پروفایل GPU', async () => {
+            const setup = selectedSetup();
+            setProf(await runProfile({ ...setup, onProgress: setBusy }));
+            setProfileSetup(setup);
+          })} className="rounded-full bg-white/10 px-4 py-2 text-sm text-slate-100 hover:bg-white/20 disabled:opacity-40">پروفایل GPUQuerySet</button>
+          <button disabled={!!busy || !hasResults} onClick={() => void downloadResults()} className="rounded-full bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-500 disabled:opacity-40">دانلود JSON</button>
         </div>
         {busy && <p className="mt-3 animate-pulse text-sm text-amber-300">در حال اجرا: {busy}…</p>}
         {error && <pre className="mt-3 whitespace-pre-wrap rounded-xl bg-rose-500/10 p-3 text-xs text-rose-200" dir="auto">{error}</pre>}
@@ -197,7 +287,7 @@ export function Bench() {
       {(Object.keys(live).length > 0 || dom || eq || prof) && (
         <section className="space-y-4">
           <h2 className="text-lg font-bold text-white">نتایج اجرای شما روی این دستگاه</h2>
-          {PHASES.filter((p) => live[p.id]).map((p) => <PhaseTable key={p.id} data={live[p.id]!} />)}
+          {PHASES.filter((p) => live[p.id]).map((p) => <PhaseTable key={p.id} data={live[p.id]!} glassCount={live[p.id]!.runSetup?.scene.glassCount ?? glass} />)}
           {dom && <DomTable rows={dom} />}
           {eq && <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-4 text-sm text-slate-200">هم‌ارزی بصری: بیشینه اختلاف کانال = <b>{eq.maxChannelDiff}</b>، پیکسل‌های متفاوت = <b>{eq.differingPct.toFixed(3)}%</b> از {eq.pixels.toLocaleString()} پیکسل.</div>}
           {prof && <Profile p={prof} />}
