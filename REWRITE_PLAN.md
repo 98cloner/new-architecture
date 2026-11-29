@@ -24,6 +24,7 @@ Refactor `ios-26-ui-showcase/` into a coherent, reusable iOS 26 component system
 3. **One component contract, two rendering paths.** Components should own their semantics, state, and accessible behavior. WebGPU-specific material/rendering and DOM fallback styling should be adapters behind that shared contract, rather than two independently evolving versions of each screen.
 4. **Flags must be reversible and capability-aware.** Preserve a baseline path, report when a requested feature is unsupported, and keep high-risk experiments off by default until measured on the real showcase renderer.
 5. **Optimize from measurements, not assumptions.** Establish the baseline first; do not set performance targets based only on the benchmark renderer or uncapped FPS.
+6. **Treat performance claims as hypotheses until independently reproduced.** Research reports, benchmark summaries, and engineering notes are not evidence by themselves. Audit the raw data and methodology, re-run the claims on the real showcase renderer, and pass a blocking correctness/performance review before any UI component is migrated to or merged with the new architecture.
 
 ## Target structure (proposed)
 
@@ -99,7 +100,20 @@ Treat this as a destination, not a required one-shot move. Keep changes reviewab
 
 **Exit gate:** each supported flag can be changed and reset without a reload, and disabling it restores the intended baseline behavior.
 
-### 4. Rewrite components in vertical slices
+### 4. Independently validate engineering claims (blocking pre-merge gate)
+
+This gate sits after the flag-controlled renderer/runtime is available for measurement and **before any rewritten showcase UI or components are merged onto the new architecture**. Until it passes, renderer work may remain isolated behind flags for evaluation, but no product UI migration or performance claim is approved.
+
+- **Audit the evidence:** list every claimed improvement and trace it to the source report, raw results, benchmark code, commit, configuration, flag set, scenario, device/OS/GPU driver/browser, warm-up, and sample count. Recompute summary statistics from raw samples and verify units and denominators. Investigate stale, missing, inconsistent, or selectively reported data; mark claims unverified if the raw evidence or exact configuration cannot be recovered.
+- **Reproduce independently:** from a clean commit, run the baseline and each optimization individually, then the intended combinations. Keep device, browser, viewport, DPR, scenario, and run conditions comparable; alternate or randomize A/B order. Document warm-up and run at least five measured runs per configuration on each target tier, increasing the sample count if variability makes the result inconclusive. Preserve raw run logs as CI artifacts and keep a concise, reproducible summary in the repository.
+- **Test correctness, not just speed:** compare legacy/full-redraw and flagged output using a pixel-difference tolerance defined before the run. Exercise animation, resize, scrolling, menus/sheets, theme changes, fallback behavior, resource disposal, and device loss. Any visual, interaction, or lifecycle regression blocks rollout.
+- **Measure the production target:** performance claims must reproduce on `ios-26-ui-showcase` and its actual `GlassRenderer`. The flag lab's synthetic `SceneRenderer` and `runEquivalence` can validate helpers or inspire scenarios, but cannot prove production UI correctness or speedup. Include both the supported WebGPU/HTML-in-Canvas path and the DOM fallback where applicable.
+- **Report complete metrics and uncertainty:** include median/p95, run-to-run spread or confidence intervals, CPU encode, capture/upload, GPU pass time, skipped frames, draw/pass counts, and texture memory. Define pass thresholds before A/B testing; do not accept a claim based on FPS alone, one average, one run, or one browser.
+- **Get independent sign-off:** an engineer who did not author the benchmark claim must rerun or audit the raw evidence, scripts, calculations, and intended UI diff. Correct or remove claims that fail reproduction; keep affected flags off or exclude them from product UI until resolved.
+
+**Exit gate:** every performance claim is reproduced or explicitly marked unverified; correctness checks pass; material regressions are resolved; and an independent reviewer signs off. **Only after this gate passes may the component migration below begin or be merged.**
+
+### 5. Rewrite components in vertical slices
 
 Migrate a component together with its visual states, accessibility behavior, and both rendering paths; avoid a broad “replace everything” change. Suggested order:
 
@@ -113,7 +127,7 @@ For each slice, migrate one component at a time; preserve its public API where p
 
 **Exit gate:** each slice has visual/interaction coverage in both paths before the next slice begins.
 
-### 5. Verify, measure, and roll out
+### 6. Verify, measure, and roll out
 
 - **Unit tests:** flag parsing/defaults; dirty tracking; damage-region math and equivalence; batching order; WebKit guard transitions; cache eviction; adaptive capture sizing; cleanup/disposal.
 - **Integration tests:** runtime flag changes; renderer creation/destruction; device loss; appearance changes; resize storms; menus/sheets during animation; fallback selection when WebGPU or HTML-in-Canvas is unavailable.
@@ -124,6 +138,7 @@ For each slice, migrate one component at a time; preserve its public API where p
 
 ## Completion criteria
 
+- UI component migration onto the new architecture is blocked until the independent pre-merge validation gate above passes and is signed off.
 - The showcase retains its current screen flows and iOS 26 visual intent, with one documented token source and shared component behavior across WebGPU and DOM fallback.
 - Both apps build, and shared performance helpers have automated tests.
 - Runtime flags are typed, capability-aware, observable, reversible, and covered by tests; `legacy` remains a useful regression escape hatch.
