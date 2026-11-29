@@ -13,24 +13,16 @@
  *   adaptiveCapture capture texture resolution follows on-screen size / role
  *   gpuProfiling    timestamp queries around each pass
  */
-import { BindGroupCache, cachedBindGroupLayout } from '../perf/bind-group-cache';
-import { RenderBundleCache } from '../perf/render-bundles';
-import { captureSize, DEFAULT_CAPTURE_POLICY, textureBytes } from '../perf/adaptive-capture';
-import { DamageRegion, boundsIntersect, toScissor, type Bounds } from '../perf/damage';
-import { DirtyFlag } from '../perf/dirty';
-import { GpuProfiler } from '../perf/gpu-profiler';
+import { BindGroupCache, cachedBindGroupLayout } from '@new-arch/perf-core';
+import { RenderBundleCache } from '@new-arch/perf-core';
+import { captureSize, DEFAULT_CAPTURE_POLICY, textureBytes } from '@new-arch/perf-core';
+import { DamageRegion, boundsIntersect, toScissor, type Bounds } from '@new-arch/perf-core';
+import { DirtyFlag } from '@new-arch/perf-core';
+import { GpuProfiler, type SceneFlags } from '@new-arch/perf-core';
 import { CLEAR_WGSL, DOWN_WGSL, GLASS_WGSL, LAYER_WGSL } from './shaders';
 import type { GlassState, LayerState, SceneModel } from './model';
 
-export interface SceneFlags {
-  dirtyTracking: boolean;
-  frameSkip: boolean;
-  damageCulling: boolean;
-  bindGroupCache: boolean;
-  renderBundles: boolean;
-  adaptiveCapture: boolean;
-  gpuProfiling: boolean;
-}
+export type { SceneFlags };
 
 export const LEGACY_SCENE_FLAGS: SceneFlags = {
   dirtyTracking: false,

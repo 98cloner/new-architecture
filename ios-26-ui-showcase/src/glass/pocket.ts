@@ -106,4 +106,3 @@ export function criticalSpring(response: number, value = 0) {
     set(next: number, now: number) { x0 = target = next; v0 = 0; t0 = now; },
   };
 }
-

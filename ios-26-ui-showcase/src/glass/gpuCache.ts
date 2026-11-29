@@ -1,6 +1,6 @@
 const FRAMES = 3, IDLE = 60;
 
-export type DeviceCache = {frame(): void; stats(): {bindGroups: number}};
+export type DeviceCache = {frame(): void; stats(): {bindGroups: number}; /** Runtime A/B switch for bind-group deduplication only (texture-view and layout memoisation stay on). */ setBindGroupCache(on: boolean): void};
 
 export function cacheDevice(device: GPUDevice): DeviceCache {
   const ids = new WeakMap<object, number>();
@@ -32,9 +32,10 @@ export function cacheDevice(device: GPUDevice): DeviceCache {
   device.createComputePipelineAsync = (d) => ccpa(d).then(layouts);
 
   const groups = new Map<string, {group: GPUBindGroup; used: number}>();
-  let frame = 0;
+  let frame = 0, enabled = true;
   const createBindGroup = device.createBindGroup.bind(device);
   device.createBindGroup = (d: GPUBindGroupDescriptor) => {
+    if (!enabled) return createBindGroup(d);
     let key = `${id(d.layout)}`;
     for (const e of d.entries) {
       const r = e.resource as GPUBindingResource & {buffer?: GPUBuffer; offset?: number; size?: number};
@@ -53,6 +54,7 @@ export function cacheDevice(device: GPUDevice): DeviceCache {
       for (const [k, g] of groups) if (frame - g.used > FRAMES) groups.delete(k);
     },
     stats: () => ({bindGroups: groups.size}),
+    setBindGroupCache(on: boolean) { enabled = on; if (!on) groups.clear(); },
   };
 }
 

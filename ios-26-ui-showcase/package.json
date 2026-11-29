@@ -1,5 +1,5 @@
 {
-  "name": "react-vite-tailwind",
+  "name": "ios-26-ui-showcase",
   "private": true,
   "version": "0.0.0",
   "type": "module",
@@ -11,6 +11,7 @@
   "dependencies": {
     "@base-ui/react": "^1.9.0",
     "@floating-ui/react": "^0.27.20",
+    "@new-arch/perf-core": "*",
     "@webgpu/types": "^0.1.74",
     "clsx": "2.1.1",
     "react": "19.2.6",

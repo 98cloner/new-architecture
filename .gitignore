@@ -12,3 +12,6 @@ _site/
 
 # Operating system files
 .DS_Store
+
+# Local input archives and extracted review copies
+/google_drive/

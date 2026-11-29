@@ -1,6 +1,6 @@
 import {createContext, useCallback, useContext, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type HTMLAttributes, type PointerEvent as ReactPointerEvent, type ReactNode, type Ref, type RefObject} from 'react';
 import {applyTextParity, type GlyphMasks} from './parity';
-import {GlassRenderer, htmlInCanvasSupported, layoutBox, type GlassContainerRecord, type GlassMotion, type GlassRecord} from './renderer';
+import {GlassRenderer, htmlInCanvasSupported, type RendererPerf, layoutBox, type GlassContainerRecord, type GlassMotion, type GlassRecord} from './renderer';
 import {containerMorph, Morph, type ContainerAnimation, type Entry, type MorphHost, type MorphSettings, type Place} from './morph';
 import {paletteVars, toneCSS, type GlassTint, type Tone} from './palette';
 import type {LensFrame} from './lensGPU';
@@ -13,6 +13,7 @@ class Registry {
   root: HTMLElement | null = null;
   records = new Set<GlassRecord>();
   renderer: GlassRenderer | null = null;
+  perf: RendererPerf | undefined;
   dark = false;
   platform: Platform = IOS26_5;
   invalidate() {
@@ -63,6 +64,8 @@ export interface GlassRootProps {
   platform?: Platform;
   /** Called once, when the root has drawn its first frame (its page and glass on screen): the moment to take away a loading screen. Not called where the glass can't run (`unsupported`). */
   onFirstFrame?: () => void;
+  /** Effective runtime performance switches (see src/runtime/flags.ts). Omitted = shipped behaviour. */
+  perf?: RendererPerf;
 }
 
 /** Whether this browser can draw the glass (HTML-in-Canvas and WebGPU). A supported browser can still fail to get a GPU device: `<GlassRoot unsupported>` covers both. False on a server. */
@@ -73,7 +76,7 @@ const onClient = () => true, onServer = () => false;
 
 /** The root of a page with glass: a canvas the size of the page that the browser draws the page into (HTML-in-Canvas), every `<Glass>` inside drawn over it by WebGPU. Wrap the page in one. Renders on the client only: on a server, and in the hydration's first pass, an empty box with its `className` and `style`. */
 export function GlassRoot(props: GlassRootProps) {
-  const {children, style, className, dark = false, parity = false, iconSet, unsupported = null, platform = IOS26_5, onFirstFrame} = props;
+  const {children, style, className, dark = false, parity = false, iconSet, unsupported = null, platform = IOS26_5, onFirstFrame, perf} = props;
   const firstFrame = useRef(onFirstFrame);
   firstFrame.current = onFirstFrame;
   const [registry] = useState(() => new Registry());
@@ -83,6 +86,7 @@ export function GlassRoot(props: GlassRootProps) {
   const rootRef = useRef<HTMLDivElement>(null);
   registry.dark = dark;
   registry.platform = platform;
+  registry.perf = perf;
 
   useLayoutEffect(() => {
     registry.root = rootRef.current;
@@ -95,6 +99,7 @@ export function GlassRoot(props: GlassRootProps) {
       .then((r) => {
         if (cancelled) return r.destroy();
         registry.renderer = r;
+        if (registry.perf) r.setPerf(registry.perf);
         r.invalidate();
       })
       .catch((error) => {
@@ -112,6 +117,7 @@ export function GlassRoot(props: GlassRootProps) {
   }, [failed, isClient, registry]);
 
   useEffect(() => registry.invalidate(), [dark, platform, registry]);
+  useEffect(() => { if (perf) { registry.renderer?.setPerf(perf); registry.invalidate(); } }, [perf?.bindGroupCache, registry]); // eslint-disable-line react-hooks/exhaustive-deps
   useLayoutEffect(() => {
     const root = rootRef.current;
     if (!parity || !root) return;

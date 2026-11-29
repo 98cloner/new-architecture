@@ -1,6 +1,7 @@
 /// <reference types="@webgpu/types" preserve="true" />
 export {GlassRoot, GlassScreen, Glass, GlassContainer, GlassLayer, Vibrant, glassSupported, useGlassScheme, useGlassPlatform, useFrameScope,
   IOS26_5, IOS26_5_TINTED, derivePlatform} from './react';
+export type {RendererPerf} from './renderer';
 export type {GlassRootProps, GlassProps, GlassContainerProps, IconSet, Platform} from './react';
 export type {GlassTint, Tone} from './palette';
 export {Button} from './button';

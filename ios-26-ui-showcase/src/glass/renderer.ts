@@ -314,6 +314,9 @@ export interface FrameStats {
   adapting: number;
 }
 
+/** Runtime performance switches accepted by {@link GlassRenderer.setPerf}. Omitted keys keep the shipped behaviour. */
+export interface RendererPerf { bindGroupCache?: boolean }
+
 export class GlassRenderer {
   private get platform(): Platform { return this.source.platform?.() ?? IOS26_5; }
   private ctx: GPUCanvasContext;
@@ -519,6 +522,8 @@ export class GlassRenderer {
   private nestedRecordFixed = false;
   private prof!: FrameProfiler;
   deviceCache: DeviceCache | null = null;
+  /** Apply runtime performance switches (reversible, no re-creation). The renderer never reads app/React state. */
+  setPerf(p: RendererPerf) { if (p.bindGroupCache !== undefined) this.deviceCache?.setBindGroupCache(p.bindGroupCache); }
   private uniformPool: ReturnType<typeof uniformPool>;
   private writes = new SceneWrites();
 
