@@ -1,0 +1,131 @@
+# Rewrite plan: iOS 26 showcase components and design
+
+**Status:** Proposed; this document does not implement the rewrite.
+
+## Goal
+
+Refactor `ios-26-ui-showcase/` into a coherent, reusable iOS 26 component system while using the reversible performance mechanisms explored in `new-arch-implement-flag-system/`. Preserve the showcase's visual identity and user flows, improve consistency between its WebGPU and DOM renderers, and make performance changes measurable and easy to roll back.
+
+## Current state and constraints
+
+- `ios-26-ui-showcase/src/App.tsx` composes the Dashboard, Workflows, Applications, and Glass Lab screens. `src/glass/` contains both the WebGPU renderer and a large set of controls and presentation components; `src/glass/index.ts` is its public barrel.
+- `src/ios/tokens.ts` defines iOS surfaces, typography, radii, and safe-area values on top of `src/glass/palette.ts`. The design tokens and their comments should be reconciled into one documented source of truth.
+- `src/Fallback.tsx` renders parallel DOM versions of the screens when WebGPU or HTML-in-Canvas is unavailable. The rewrite must keep that path functional and visually consistent.
+- `new-arch-implement-flag-system/src/perf/` contains reusable candidates such as `dirty.ts`, `damage.ts`, `layout-batcher.ts`, `size-hub.ts`, `bind-group-cache.ts`, `adaptive-capture.ts`, `webkit-guard.ts`, `render-bundles.ts`, `gpu-profiler.ts`, and `flags.ts`.
+- The flag lab currently has two overlapping flag contracts: the broader `PerfFlags` in `src/perf/flags.ts`, and the narrower `SceneFlags` in `src/lab/renderer.ts`; Worker mode is also toggled separately in `src/components/LiveLab.tsx`. Reconcile them before wiring flags into the showcase.
+- `new-arch-implement-flag-system/src/lab/renderer.ts` is a benchmark scene renderer, not a drop-in replacement for the showcase's `src/glass/renderer.ts`. Use its measurements and reusable helpers, but integrate into the showcase renderer deliberately.
+- The showcase already has a frame scheduler, GPU cache/pool, and `FrameProfiler` (`src/glass/frame.ts`, `gpuCache.ts`, and `profile.ts`). Audit these against the flag lab's equivalents before adding or replacing anything; avoid parallel implementations with different invalidation and cleanup rules.
+- Both apps are currently standalone Vite projects. There is no root workspace or shared package yet; both package manifests also use the same generic package name.
+
+## Guiding decisions
+
+1. **Keep product UI separate from the benchmark UI.** Preserve the iOS showcase's design. Borrow the flag lab's runtime controls and engineering patterns, not its benchmark screen styling or copy.
+2. **Do not import source directly from a sibling app.** The preferred shared-code destination is a small root workspace package such as `packages/perf-core/`. Keep benchmark-only scenes and renderers in the flag-lab app; keep iOS components and the production Liquid Glass renderer in the showcase.
+3. **One component contract, two rendering paths.** Components should own their semantics, state, and accessible behavior. WebGPU-specific material/rendering and DOM fallback styling should be adapters behind that shared contract, rather than two independently evolving versions of each screen.
+4. **Flags must be reversible and capability-aware.** Preserve a baseline path, report when a requested feature is unsupported, and keep high-risk experiments off by default until measured on the real showcase renderer.
+5. **Optimize from measurements, not assumptions.** Establish the baseline first; do not set performance targets based only on the benchmark renderer or uncapped FPS.
+
+## Target structure (proposed)
+
+```text
+packages/perf-core/                 # shared flag registry and framework-neutral helpers
+  src/flags.ts
+  src/dirty.ts
+  src/damage.ts
+  src/layout-batcher.ts
+  ...
+ios-26-ui-showcase/
+  src/design/                        # semantic iOS tokens and theme
+  src/components/primitives/         # shared accessible controls and surfaces
+  src/components/presenters/         # menus, sheets, alerts, popovers, navigation
+  src/runtime/                       # flag provider and renderer adapter
+  src/scenes/                        # Dashboard, Workflows, Applications, Glass Lab
+new-arch-implement-flag-system/
+  src/lab/                           # benchmark-only scene model/renderer and scenarios
+  src/components/                    # benchmark UI
+```
+
+Treat this as a destination, not a required one-shot move. Keep changes reviewable and preserve each app's ability to build independently through the workspace.
+
+## Phased migration
+
+### 0. Capture the baseline
+
+- Inventory public component props, screen flows, motion, and WebGPU/DOM differences before changing implementations.
+- Build both apps and capture representative light, dark, and tinted states for each screen, including menus, sheets, and navigation transitions.
+- Record a reproducible performance baseline for the *showcase renderer*: CPU frame time (median and p95), capture/upload time, GPU pass time when supported, skipped frames, draw/pass counts, and texture memory.
+- Use the flag lab's idle, single-object, multi-object, and resize scenarios as workload ideas, then add equivalent measurements around the actual `GlassRenderer`.
+
+**Exit gate:** baseline screenshots, interaction checklist, and benchmark procedure are checked into or documented with the project before renderer behavior changes.
+
+### 1. Document the design system and component boundaries
+
+- Add a design spec for semantic colors, grouped surfaces, type ramp, spacing, continuous-corner radii, safe areas, motion, and light/dark/tinted appearances.
+- Reconcile `src/ios/tokens.ts` with `src/glass/palette.ts`; replace duplicated or ad-hoc values with semantic tokens without changing the reference appearance in this phase.
+- Separate the component inventory into:
+  - **Primitives:** surfaces, rows, buttons, toggles, sliders, pickers, tabs, and scroll containers.
+  - **Presenters:** toolbars, menus, context/edit menus, popovers, alerts, sheets, search, and navigation.
+  - **Screens:** Dashboard, Workflows, Applications, and Glass Lab.
+  - **Runtime:** `GlassRoot`, renderer lifecycle, appearance, capability detection, and fallback selection.
+- Define accessibility and interaction states for each primitive: keyboard/focus, pressed, disabled, selected, reduced motion, and touch/pointer behavior.
+
+**Exit gate:** a component/API map and token spec exist; screen behavior and design are unchanged.
+
+### 2. Consolidate and share the flag system
+
+- Add a root npm workspace and unique package names, then move only reusable performance primitives from `new-arch-implement-flag-system/src/perf/` into `packages/perf-core/`. Keep the lab's synthetic `SceneModel`, `SceneRenderer`, scenarios, and benchmark UI local to that app.
+- Make one typed flag registry the source of truth for defaults, legacy mode, parsing, labels, capability requirements, and risk level. Reconcile `PerfFlags`, `SceneFlags`, and the separate Worker toggle.
+- Preserve the flag syntax (`?perf=...` and `localStorage['liquid-gpu:perf']`) with deterministic precedence, unknown-flag handling, and tests. Expose requested and effective flag state separately so unsupported GPU or browser features are not reported as active.
+- Compare helpers against existing showcase implementations before adopting them. In particular, reconcile `BindGroupCache` with `cacheDevice`, `GpuProfiler` with `FrameProfiler`, and layout/size observers with current renderer scheduling. Keep one canonical implementation for each responsibility.
+- Wire the existing `tests/perf.test.ts` into a test command and add the required test dependency rather than leaving test source disconnected from the app scripts.
+
+**Exit gate:** the shared package builds; flag parsing and helper tests pass; both apps still build; neither app imports the other's `src/` tree.
+
+### 3. Add a flag-controlled showcase runtime
+
+- Add a performance-flag provider/controller to the showcase and pass its effective snapshot through `GlassRoot`/the renderer registry. Keep the renderer independent of React UI state.
+- Provide a development control surface in the existing Glass Lab to toggle flags, reset to defaults, and restore legacy behavior. Show unsupported/unavailable reasons and relevant metrics.
+- Apply and validate one flag at a time against the actual `GlassRenderer`. Keep a clean full-redraw/baseline path for comparison and rollback.
+- Suggested rollout order:
+
+| Group | Flags / mechanisms | Guardrails |
+|---|---|---|
+| Correctness foundation | `dirtyTracking`, `frameSkip`, `damageCulling` | Include old and new bounds in damage; never skip active animation, luma feedback, resize, appearance, or device-loss invalidations. Compare output to the full-redraw path. |
+| Layout and resource work | `layoutBatching`, `sizeHub`, `bindGroupCache`, `adaptiveCapture`, `containment` | Batch DOM reads before writes; evict cached GPU objects on replacement/destruction; use capture hysteresis and pixel caps; verify clipping and text sharpness. |
+| Platform-specific | `webkitThrottle`, `scrollTimeline` | Use the WebKit guard only on affected engines and only after runtime jank confirmation; respect reduced motion and retain a non-scroll-timeline path. |
+| Experimental | `renderBundles`, `workerRenderer`, `gpuProfiling` | Off by default. Require capability checks, bounded resource cleanup, and evidence from the showcase itself. Worker mode must prove compatibility with DOM capture and canvas ownership before it is offered. |
+
+- The flag defaults in the shared registry should initially match the flag lab's documented safe/experimental policy. Promote any experimental default only after real-device measurements and equivalence checks.
+
+**Exit gate:** each supported flag can be changed and reset without a reload, and disabling it restores the intended baseline behavior.
+
+### 4. Rewrite components in vertical slices
+
+Migrate a component together with its visual states, accessibility behavior, and both rendering paths; avoid a broad “replace everything” change. Suggested order:
+
+1. **Foundation:** tokens, `Card`/`Group`/`Row`, button and toggle primitives.
+2. **Navigation:** tabs, tab bar, toolbar, safe-area behavior, and screen transitions.
+3. **Presentation:** menus, context/edit menus, popovers, alerts, and sheets.
+4. **Input and routing:** search, picker, slider, scroll view, and navigation stack.
+5. **Screens:** Dashboard, Workflows, Applications, then Glass Lab and diagnostics.
+
+For each slice, migrate one component at a time; preserve its public API where practical, document intentional API changes, and check the same interaction in the WebGPU and DOM paths. Keep screen data and state shared so the fallback cannot drift from the primary showcase.
+
+**Exit gate:** each slice has visual/interaction coverage in both paths before the next slice begins.
+
+### 5. Verify, measure, and roll out
+
+- **Unit tests:** flag parsing/defaults; dirty tracking; damage-region math and equivalence; batching order; WebKit guard transitions; cache eviction; adaptive capture sizing; cleanup/disposal.
+- **Integration tests:** runtime flag changes; renderer creation/destruction; device loss; appearance changes; resize storms; menus/sheets during animation; fallback selection when WebGPU or HTML-in-Canvas is unavailable.
+- **Visual checks:** all four screens in light/dark/tinted appearances, plus representative controls and presenters, at phone-sized and wider viewports.
+- **Browser checks:** a supported Chromium/WebGPU path and Safari/iOS or another unsupported-capability path. Confirm no GPU-only flag breaks DOM fallback.
+- **Performance checks:** compare identical scenes, viewport, browser, device, and warm-up. Report median/p95 CPU and GPU timings, upload time, draw/pass counts, skipped frames, and memory. Do not use the flag lab's synthetic renderer as the sole proof of a production win.
+- **Accessibility checks:** keyboard operation, visible focus, labels/roles/states, reduced motion, and contrast in both renderers.
+
+## Completion criteria
+
+- The showcase retains its current screen flows and iOS 26 visual intent, with one documented token source and shared component behavior across WebGPU and DOM fallback.
+- Both apps build, and shared performance helpers have automated tests.
+- Runtime flags are typed, capability-aware, observable, reversible, and covered by tests; `legacy` remains a useful regression escape hatch.
+- Optimizations are enabled by default only when they pass correctness checks and show a repeatable improvement on the actual showcase. `renderBundles`, `workerRenderer`, and timestamp profiling remain opt-in until their trade-offs are demonstrated.
+- No duplicate GPU caches/profilers or unbounded resource lifetimes are introduced during the rewrite.

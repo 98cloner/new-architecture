@@ -10,6 +10,8 @@ const __dirname = path.dirname(__filename);
 
 // https://vite.dev/config/
 export default defineConfig({
+  // Use the repository subpath on GitHub Pages; local dev remains at `/` by default.
+  base: process.env.VITE_BASE_PATH ?? "/",
   plugins: [react(), tailwindcss(), viteSingleFile()],
   resolve: {
     alias: {

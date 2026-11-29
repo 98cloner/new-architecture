@@ -1,0 +1,94 @@
+name: Build and deploy GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/deploy-pages.yml"
+      - "pages/**"
+      - "ios-26-ui-showcase/**"
+      - "new-arch-implement-flag-system/**"
+  pull_request:
+    paths:
+      - ".github/workflows/deploy-pages.yml"
+      - "pages/**"
+      - "ios-26-ui-showcase/**"
+      - "new-arch-implement-flag-system/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            ios-26-ui-showcase/package-lock.json
+            new-arch-implement-flag-system/package-lock.json
+
+      - name: Install iOS showcase dependencies
+        working-directory: ios-26-ui-showcase
+        run: npm ci
+
+      - name: Build iOS showcase
+        working-directory: ios-26-ui-showcase
+        env:
+          VITE_BASE_PATH: /new-architecture/ios-26-ui-showcase/
+        run: npm run build
+
+      - name: Install flag lab dependencies
+        working-directory: new-arch-implement-flag-system
+        run: npm ci
+
+      - name: Build flag lab
+        working-directory: new-arch-implement-flag-system
+        env:
+          VITE_BASE_PATH: /new-architecture/new-arch-implement-flag-system/
+        run: npm run build
+
+      - name: Assemble Pages site
+        run: |
+          mkdir -p _site/ios-26-ui-showcase _site/new-arch-implement-flag-system
+          cp -a ios-26-ui-showcase/dist/. _site/ios-26-ui-showcase/
+          cp -a new-arch-implement-flag-system/dist/. _site/new-arch-implement-flag-system/
+          cp pages/index.html _site/index.html
+          touch _site/.nojekyll
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+      contents: read
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Enable GitHub Pages
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

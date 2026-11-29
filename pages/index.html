@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#10141d" />
+    <title>New Architecture · Demos</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        background: #10141d;
+        color: #f5f7fb;
+      }
+      * { box-sizing: border-box; }
+      body {
+        min-height: 100vh;
+        margin: 0;
+        display: grid;
+        place-items: center;
+        padding: 32px 20px;
+        background: radial-gradient(ellipse at 50% -20%, #293b58 0, #10141d 58%);
+      }
+      main { width: min(760px, 100%); }
+      .eyebrow { color: #a5b4cf; font-size: .8rem; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
+      h1 { max-width: 620px; margin: 12px 0; font-size: clamp(2.25rem, 7vw, 4rem); letter-spacing: -.05em; line-height: 1.02; }
+      .intro { max-width: 580px; margin: 0 0 32px; color: #b8c1d1; font-size: 1.05rem; line-height: 1.65; }
+      .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 16px; }
+      a.card {
+        display: block;
+        min-height: 190px;
+        padding: 24px;
+        border: 1px solid #ffffff24;
+        border-radius: 24px;
+        background: #ffffff0c;
+        color: inherit;
+        text-decoration: none;
+        transition: transform 160ms ease, background 160ms ease, border-color 160ms ease;
+      }
+      a.card:hover, a.card:focus-visible { transform: translateY(-3px); border-color: #91baff88; background: #ffffff14; }
+      a.card:focus-visible { outline: 3px solid #91baff; outline-offset: 3px; }
+      .tag { color: #8fb6ff; font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+      h2 { margin: 20px 0 8px; font-size: 1.35rem; }
+      .description { margin: 0; color: #b8c1d1; line-height: 1.55; }
+      .arrow { display: inline-block; margin-top: 18px; color: #a8c8ff; font-weight: 700; }
+      footer { margin-top: 28px; color: #8691a5; font-size: .85rem; }
+      @media (prefers-reduced-motion: reduce) { a.card { transition: none; } a.card:hover { transform: none; } }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p class="eyebrow">New Architecture · Interactive Demos</p>
+      <h1>Two ways to explore the next UI stack.</h1>
+      <p class="intro">An iOS 26 Liquid Glass showcase and a WebGPU performance lab. Open either demo below; both adapt to the capabilities of your browser.</p>
+      <section class="cards" aria-label="Demos">
+        <a class="card" href="./ios-26-ui-showcase/">
+          <span class="tag">Design system</span>
+          <h2>iOS 26 UI Showcase</h2>
+          <p class="description">Explore native-inspired surfaces, controls, navigation, and Liquid Glass with a DOM fallback.</p>
+          <span class="arrow">Open showcase&nbsp; →</span>
+        </a>
+        <a class="card" href="./new-arch-implement-flag-system/">
+          <span class="tag">Performance lab</span>
+          <h2>Flag System Lab</h2>
+          <p class="description">Compare renderer strategies and toggle performance flags against repeatable WebGPU scenes.</p>
+          <span class="arrow">Open lab&nbsp; →</span>
+        </a>
+      </section>
+      <footer>Built from the <a href="https://github.com/98cloner/new-architecture" style="color: inherit">new-architecture</a> repository.</footer>
+    </main>
+  </body>
+</html>

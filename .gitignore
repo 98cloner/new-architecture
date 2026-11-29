@@ -1,0 +1,14 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Vite and Pages output
+**/dist/
+_site/
+
+# Local environment files
+.env
+.env.*.local
+
+# Operating system files
+.DS_Store
