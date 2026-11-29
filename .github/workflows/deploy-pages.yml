@@ -6,12 +6,16 @@ on:
     paths:
       - ".github/workflows/deploy-pages.yml"
       - "pages/**"
+      - "scripts/render-rewrite-plan.sh"
+      - "REWRITE_PLAN.md"
       - "ios-26-ui-showcase/**"
       - "new-arch-implement-flag-system/**"
   pull_request:
     paths:
       - ".github/workflows/deploy-pages.yml"
       - "pages/**"
+      - "scripts/render-rewrite-plan.sh"
+      - "REWRITE_PLAN.md"
       - "ios-26-ui-showcase/**"
       - "new-arch-implement-flag-system/**"
   workflow_dispatch:
@@ -65,6 +69,7 @@ jobs:
           cp -a ios-26-ui-showcase/dist/. _site/ios-26-ui-showcase/
           cp -a new-arch-implement-flag-system/dist/. _site/new-arch-implement-flag-system/
           cp pages/index.html _site/index.html
+          bash scripts/render-rewrite-plan.sh _site
           touch _site/.nojekyll
 
       - name: Upload Pages artifact
@@ -84,7 +89,7 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Enable GitHub Pages
+      - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
         with:
           enablement: true
