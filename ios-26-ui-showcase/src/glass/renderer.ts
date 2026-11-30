@@ -16,7 +16,7 @@ import {createGroupGPU, type GroupGPU, type GroupSaved} from './groupGPU';
 import {FrameProfiler} from './profile';
 import {cacheDevice, type DeviceCache, uniformPool} from './gpuCache';
 import {bbox, SceneWrites} from './sceneWrites';
-import {why} from './frameReasons';
+import {why, reasonsOn, timeMs} from './frameReasons';
 import {addPainter, glassClock, presentationOf, presentedGlass, presentedOffset, requestFrame} from './frame';
 import {createCATransitionBlur, transitionBlurPlan} from './render/transitionBlur.js';
 import {createBackdropGPU, type BackdropSpec} from './backdropGPU';
@@ -404,6 +404,7 @@ export class GlassRenderer {
     this.createPipelines();
     device.addEventListener('uncapturederror', (e) => console.error('[glass] gpu:', (e as GPUUncapturedErrorEvent).error.message));
     let recorded: Rect = {x: 0, y: 0, w: 0, h: 0};
+    let lastRenderEnd = 0;
     const inView = (): Rect => {
       const r = canvas.getBoundingClientRect(), k = r.width > 0 ? canvas.clientWidth / r.width : 1;
       const x0 = Math.max(0, -r.left), y0 = Math.max(0, -r.top), x1 = Math.min(r.width, innerWidth - r.left), y1 = Math.min(r.height, innerHeight - r.top);
@@ -433,7 +434,7 @@ export class GlassRenderer {
       const changed0 = (e as PaintEvent).changedElements ?? [], dpr = window.devicePixelRatio || 1;
       why('paint:event');
       // Name the elements the browser says changed, so idle redraws can be attributed to a culprit.
-      for (const el of changed0) { const cls = typeof el.className === 'string' ? el.className.trim().split(/\s+/).filter(Boolean).slice(0, 2).join('.') : ''; why(`el:${el.tagName.toLowerCase()}${cls ? '.' + cls : ''}`); }
+      if (reasonsOn) for (const el of changed0) why('el:' + el.tagName.toLowerCase() + '.' + (el.getAttribute('class') ?? '').trim().split(/\s+/).slice(0, 3).join('.').slice(0, 48));
       if (!changed0.length && !this.asked && canvas.width === Math.max(1, Math.round(canvas.clientWidth * dpr)) && canvas.height === Math.max(1, Math.round(canvas.clientHeight * dpr))) { why('paint:skipped'); return; }
       if (changed0.length) why('paint:browser-changed'); else if (this.asked) why('paint:asked-only'); else why('paint:resize');
       if (!this.near && this.drawn) { for (const el of changed0) this.missed.add(el); this.asked = true; return; }
@@ -446,7 +447,9 @@ export class GlassRenderer {
         const root = this.source.root();
         if (root) openLayoutMemo(root);
         why('render');
+        const t0 = reasonsOn ? performance.now() : 0;
         this.render(new Set(changed));
+        if (reasonsOn) { const t1 = performance.now(); timeMs('renderMs', t1 - t0); if (lastRenderEnd) timeMs('paintGapMs', t0 - lastRenderEnd); lastRenderEnd = t1; }
         this.drawn = true;
       } catch (error) {
         console.error('[glass] render failed', error);
