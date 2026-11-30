@@ -5,6 +5,8 @@
  * It never changes rendering behaviour; it only increments counters on `window.__glassReasons`.
  */
 type Counts = Record<string, number>;
+/** Build tag so a pasted report can be matched to the exact counters that produced it. Bump when the counter set changes. */
+export const REASONS_BUILD = 'reasons-3';
 const w = (typeof window === 'undefined' ? {} : window) as unknown as {__glassReasons?: Counts; __glassReasonsAt?: number; __glassReasonsReport?: () => unknown; __glassReasonsReset?: () => void};
 
 let mode: string | null = null;
@@ -23,7 +25,7 @@ if (on) {
   /** Counts plus per-second rates since the last reset, sorted by rate. */
   w.__glassReasonsReport = () => {
     const s = Math.max(0.001, (performance.now() - (w.__glassReasonsAt ?? 0)) / 1000), c = w.__glassReasons ?? {};
-    return {seconds: +s.toFixed(1), perSecond: Object.fromEntries(Object.entries(c).sort((a, b) => b[1] - a[1]).map(([k, v]) => [k, +(v / s).toFixed(2)])), counts: {...c}};
+    return {build: REASONS_BUILD, seconds: +s.toFixed(1), perSecond: Object.fromEntries(Object.entries(c).sort((a, b) => b[1] - a[1]).map(([k, v]) => [k, +(v / s).toFixed(2)])), counts: {...c}};
   };
   if (mode === 'overlay') {
     // Lives outside the glass canvas so reading it never triggers a repaint of the content being measured.
@@ -36,7 +38,7 @@ if (on) {
     });
     const tick = () => {
       const r = (w.__glassReasonsReport as () => {seconds: number; perSecond: Record<string, number>})();
-      box.textContent = `glass reasons (${r.seconds}s)  tap: copy+reset\n` + Object.entries(r.perSecond).slice(0, 14).map(([k, v]) => `${v.toFixed(1).padStart(6)}/s ${k}`).join('\n');
+      box.textContent = `glass reasons r3 (${r.seconds}s)  tap: copy+reset\n` + Object.entries(r.perSecond).slice(0, 14).map(([k, v]) => `${v.toFixed(1).padStart(6)}/s ${k}`).join('\n');
     };
     const attach = () => { document.body.append(box); setInterval(tick, 1000); };
     if (document.body) attach(); else addEventListener('DOMContentLoaded', attach);
