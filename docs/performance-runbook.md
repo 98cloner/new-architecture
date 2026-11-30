@@ -142,3 +142,12 @@ npm run dev -w new-arch-flag-lab
 ```
 
 Open the local URL printed by Vite, set the frames/DPR/glass count, enter the throttling note if applicable, run the desired phase(s) and GPU profile, then click **دانلود JSON**. The browser saves `flag-lab-results-<timestamp>.json` to its downloads location; attach that file or move it into `docs/evidence/raw/`. This export is evidence for the **synthetic Flag Lab renderer**, not a substitute for the production-showcase run in sections 2–3.
+
+## Frame-cause attribution (`?glassReasons`)
+
+Diagnostic for "why is the renderer drawing?" Off by default; it only increments counters and never changes rendering.
+
+- Enable: `?glassReasons=1` (read `__glassReasonsReport()` in the console) or `?glassReasons=overlay` (on-screen readout; tap to copy the report as JSON and reset). Persist with `localStorage['liquid-gpu:glassReasons']`.
+- Keys: `moving:*` (why the renderer asked for another frame), `invalidate:*` (who asked for a draw), `paint:*` (browser paint events and whether they led to a draw), `ticker:*` and `frame:tick` (scheduler), `render` (actual draws).
+- Use: open the Dashboard, leave it untouched for 10 s, tap the overlay, and keep the JSON with the device/browser/OS. A key near the idle draw rate (about 30/s) is the lead cause; `paint:browser-changed` high with no `moving:*` points at DOM/CSS changes inside the canvas.
+- Status: compiled and unit-tested only; not yet exercised in a real browser.

@@ -1,4 +1,5 @@
 import {flushSync} from 'react-dom';
+import {why} from './frameReasons';
 
 
 export const glassClock = () => (window as unknown as {__glassNow?: number}).__glassNow;
@@ -26,17 +27,18 @@ function frame() {
       if (!tickers.has(t)) continue;
       let again = false;
       try { again = t(now); } catch (e) { console.error('[glass] ticker failed', e); }
-      if (!again) tickers.delete(t);
+      if (!again) tickers.delete(t); else why(t.name ? `ticker:${t.name}` : 'ticker:anonymous');
       want(scope);
     }
   } finally { running = false; }
   const w = wanted;
   wanted = new Set();
+  why('frame:tick');
   for (const [p, canvas] of painters) if (w === 'all' || w.has(canvas)) p();
   if (tickers.size) schedule();
 }
 
-export function requestFrame(scope?: FrameScope) { want(scope); schedule(); }
+export function requestFrame(scope?: FrameScope) { why('requestFrame'); want(scope); schedule(); }
 
 export function addTicker(t: Ticker, scope?: FrameScope): () => void {
   tickers.set(t, scope); schedule();

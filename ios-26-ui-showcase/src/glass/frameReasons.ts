@@ -1,0 +1,44 @@
+/**
+ * Frame-cause attribution: a diagnostic that counts WHY the renderer was asked to draw and WHY it kept asking.
+ * Off by default (one boolean check per call). Enable with `?glassReasons=1` (console: `__glassReasonsReport()`)
+ * or `?glassReasons=overlay` (small on-screen readout; tap it to copy the report as JSON).
+ * It never changes rendering behaviour; it only increments counters on `window.__glassReasons`.
+ */
+type Counts = Record<string, number>;
+const w = (typeof window === 'undefined' ? {} : window) as unknown as {__glassReasons?: Counts; __glassReasonsAt?: number; __glassReasonsReport?: () => unknown; __glassReasonsReset?: () => void};
+
+let mode: string | null = null;
+try { mode = new URLSearchParams(location.search).get('glassReasons') ?? localStorage.getItem('liquid-gpu:glassReasons'); } catch { /* no location or storage */ }
+const on = typeof window !== 'undefined' && (mode === '1' || mode === 'overlay');
+
+/** Count one occurrence of `reason`. Use string literals so the disabled path allocates nothing. */
+export const why: (reason: string) => void = on
+  ? (reason) => { const c = (w.__glassReasons ??= {}); c[reason] = (c[reason] ?? 0) + 1; }
+  : () => {};
+
+if (on) {
+  const start = () => { w.__glassReasons = {}; w.__glassReasonsAt = performance.now(); };
+  start();
+  w.__glassReasonsReset = start;
+  /** Counts plus per-second rates since the last reset, sorted by rate. */
+  w.__glassReasonsReport = () => {
+    const s = Math.max(0.001, (performance.now() - (w.__glassReasonsAt ?? 0)) / 1000), c = w.__glassReasons ?? {};
+    return {seconds: +s.toFixed(1), perSecond: Object.fromEntries(Object.entries(c).sort((a, b) => b[1] - a[1]).map(([k, v]) => [k, +(v / s).toFixed(2)])), counts: {...c}};
+  };
+  if (mode === 'overlay') {
+    // Lives outside the glass canvas so reading it never triggers a repaint of the content being measured.
+    const box = document.createElement('pre');
+    box.style.cssText = 'position:fixed;left:4px;top:4px;z-index:2147483647;margin:0;padding:6px;font:10px/1.25 ui-monospace,monospace;color:#0f0;background:rgba(0,0,0,.75);max-width:92vw;white-space:pre-wrap;pointer-events:auto';
+    box.addEventListener('click', () => {
+      const json = JSON.stringify((w.__glassReasonsReport as () => unknown)(), null, 1);
+      navigator.clipboard?.writeText(json).catch(() => {});
+      w.__glassReasonsReset?.();
+    });
+    const tick = () => {
+      const r = (w.__glassReasonsReport as () => {seconds: number; perSecond: Record<string, number>})();
+      box.textContent = `glass reasons (${r.seconds}s)  tap: copy+reset\n` + Object.entries(r.perSecond).slice(0, 14).map(([k, v]) => `${v.toFixed(1).padStart(6)}/s ${k}`).join('\n');
+    };
+    const attach = () => { document.body.append(box); setInterval(tick, 1000); };
+    if (document.body) attach(); else addEventListener('DOMContentLoaded', attach);
+  }
+}

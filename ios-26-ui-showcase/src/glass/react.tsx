@@ -17,7 +17,7 @@ class Registry {
   dark = false;
   platform: Platform = IOS26_5;
   invalidate() {
-    this.renderer?.invalidate();
+    this.renderer?.invalidate('invalidate:react');
   }
   relayout: (() => void) | null = null;
   parityGlyphs = false;

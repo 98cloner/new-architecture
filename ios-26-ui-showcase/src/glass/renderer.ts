@@ -16,6 +16,7 @@ import {createGroupGPU, type GroupGPU, type GroupSaved} from './groupGPU';
 import {FrameProfiler} from './profile';
 import {cacheDevice, type DeviceCache, uniformPool} from './gpuCache';
 import {bbox, SceneWrites} from './sceneWrites';
+import {why} from './frameReasons';
 import {addPainter, glassClock, presentationOf, presentedGlass, presentedOffset, requestFrame} from './frame';
 import {createCATransitionBlur, transitionBlurPlan} from './render/transitionBlur.js';
 import {createBackdropGPU, type BackdropSpec} from './backdropGPU';
@@ -415,7 +416,7 @@ export class GlassRenderer {
       if (v.x >= recorded.x - 1 && v.y >= recorded.y - 1 && v.x + v.w <= recorded.x + recorded.w + 1 && v.y + v.h <= recorded.y + recorded.h + 1) return;
       recorded = v;
       for (const el of canvas.querySelectorAll<HTMLElement>('[drawable]')) repaintDrawable(el);
-      this.invalidate();
+      this.invalidate('invalidate:viewport');
     };
     const seen = new IntersectionObserver(check, {threshold: Array.from({length: 21}, (_, i) => i / 20)});
     seen.observe(canvas);
@@ -430,7 +431,9 @@ export class GlassRenderer {
     nearby.observe(canvas);
     const onPaint = (e: Event) => {
       const changed0 = (e as PaintEvent).changedElements ?? [], dpr = window.devicePixelRatio || 1;
-      if (!changed0.length && !this.asked && canvas.width === Math.max(1, Math.round(canvas.clientWidth * dpr)) && canvas.height === Math.max(1, Math.round(canvas.clientHeight * dpr))) return;
+      why('paint:event');
+      if (!changed0.length && !this.asked && canvas.width === Math.max(1, Math.round(canvas.clientWidth * dpr)) && canvas.height === Math.max(1, Math.round(canvas.clientHeight * dpr))) { why('paint:skipped'); return; }
+      if (changed0.length) why('paint:browser-changed'); else if (this.asked) why('paint:asked-only'); else why('paint:resize');
       if (!this.near && this.drawn) { for (const el of changed0) this.missed.add(el); this.asked = true; return; }
       this.asked = false;
       try {
@@ -440,6 +443,7 @@ export class GlassRenderer {
           recorded = {x: x0, y: y0, w: Math.max(0, Math.min(v.x + v.w, recorded.x + recorded.w) - x0), h: Math.max(0, Math.min(v.y + v.h, recorded.y + recorded.h) - y0)}; }
         const root = this.source.root();
         if (root) openLayoutMemo(root);
+        why('render');
         this.render(new Set(changed));
         this.drawn = true;
       } catch (error) {
@@ -451,18 +455,18 @@ export class GlassRenderer {
       if (this.asked) return;
       const first = new Map<Node, Map<string | null, string | null>>();
       for (const r of records) {
-        if (r.type === 'childList') { this.invalidate(); return; }
+        if (r.type === 'childList') { this.invalidate('invalidate:dom-childList'); return; }
         const m = first.get(r.target) ?? first.set(r.target, new Map()).get(r.target)!;
         if (!m.has(r.attributeName)) m.set(r.attributeName, r.oldValue);
       }
       for (const [node, m] of first) for (const [name, was] of m) {
-        if ((name === null ? node.nodeValue : (node as Element).getAttribute(name)) !== was) { this.invalidate(); return; }
+        if ((name === null ? node.nodeValue : (node as Element).getAttribute(name)) !== was) { this.invalidate('invalidate:dom-attr'); return; }
       }
     });
     mutated.observe(canvas, {subtree: true, childList: true, attributes: true, characterData: true, attributeOldValue: true, characterDataOldValue: true});
     canvas.addEventListener('paint', onPaint);
     canvas.addEventListener('scroll', onScroll, {capture: true, passive: true});
-    const offPainter = addPainter(() => this.invalidate(), canvas);
+    const offPainter = addPainter(() => this.invalidate('invalidate:painter'), canvas);
     this.offPaint = () => {
       seen.disconnect(); nearby.disconnect(); mutated.disconnect(); removeEventListener('scroll', check, {capture: true}); removeEventListener('resize', check);
       offPainter();
@@ -563,7 +567,8 @@ export class GlassRenderer {
   private near = true;
   private drawn = false;
   private missed = new Set<Element>();
-  invalidate() {
+  invalidate(reason = 'invalidate:other') {
+    why(reason);
     this.asked = true;
     if (this.near || !this.drawn) this.canvas.requestPaint();
   }
@@ -572,7 +577,7 @@ export class GlassRenderer {
     const I = this.platform.pocket.interval, EARLY = 35;
     const deadline = st.lumaAt ?? wall;
     if (wall < deadline - EARLY) {
-      if (st.timer === null) st.timer = window.setTimeout(() => { st.timer = null; this.invalidate(); }, deadline - EARLY - wall + 1);
+      if (st.timer === null) st.timer = window.setTimeout(() => { st.timer = null; this.invalidate('invalidate:luma-timer'); }, deadline - EARLY - wall + 1);
       return false;
     }
     st.lumaAt = (Math.floor(Math.max(wall, deadline) / I) + 1) * I;
@@ -674,14 +679,14 @@ export class GlassRenderer {
     const rootTex = this.snapshot(root, dpr, changed);
 
     let moving = false, adapting = 0;
-    for (const g of this.source.glasses()) if (g.flex && g.el.closest('[data-lg-hidden]')) { g.pose = g.flex.frame(now / 1000, [0, 0]); if (!g.flex.settled) moving = true; }
+    for (const g of this.source.glasses()) if (g.flex && g.el.closest('[data-lg-hidden]')) { g.pose = g.flex.frame(now / 1000, [0, 0]); if (!g.flex.settled) { moving = true; why('moving:flex-hidden'); } }
     const placed: ReturnType<GlassRenderer['place']>[] = [];
     const items = glasses.flatMap((g) => {
       if (g.flex) {
         const injected = (window as unknown as {__glassInjectPose?: GlassRecord['pose']}).__glassInjectPose;
         g.pose = injected ?? g.flex.frame(now / 1000, [0, 0]);
         (window as unknown as {__glassPose?: unknown}).__glassPose = g.pose;
-        if (!g.flex.settled) moving = true;
+        if (!g.flex.settled) { moving = true; why('moving:flex'); }
       }
       const p = this.place(g, root);
       placed.push(p);
@@ -880,7 +885,7 @@ export class GlassRenderer {
       for (const [spring, v] of [[st.replayAlpha, target.replay], [st.blackAlpha, target.black], [st.visibility, visible]] as const)
         if (restyled || reattached && spring === st.visibility) spring.set(v, now); else spring.retarget(v, now);
       const vis = st.visibility.sample(now), ra = st.replayAlpha.sample(now), ba = st.blackAlpha.sample(now);
-      if (!vis.settled || !ra.settled || !ba.settled) moving = true;
+      if (!vis.settled || !ra.settled || !ba.settled) { moving = true; why(!vis.settled ? 'moving:pocket-visibility' : 'moving:pocket-alpha'); }
       const a = dbg ? {replay: dbg[1], black: dbg[2]} : {replay: ra.value, black: ba.value};
       if (trace) trace.pockets[id] = {scroll: scroll ? +scroll.scrollTop.toFixed(2) : null, vel: +st.velocity.toFixed(4), latch: st.replay, reaches, visible: +vis.value.toFixed(4), replay: +ra.value.toFixed(4), black: +ba.value.toFixed(4), glass: st.glass};
       if (st.inherited && ra.settled && ba.settled) st.inherited = false;
@@ -1412,7 +1417,7 @@ export class GlassRenderer {
           if (this.passes.ready(glass.id, ownTints)) drawGlass = true;
           else {
             this.stats.pending++; this.stats.unprepared++;
-            prepared.then(() => { this.stats.pending--; this.invalidate(); }, (e) => console.error('[glass] prepare failed', e));
+            prepared.then(() => { this.stats.pending--; this.invalidate('invalidate:prepared'); }, (e) => console.error('[glass] prepare failed', e));
           }
         }
       }
@@ -1433,7 +1438,7 @@ export class GlassRenderer {
           this.appearances.set(lookId, a);
         }
         look = a.app.advance(now);
-        if (look.animationActive) moving = true;
+        if (look.animationActive) { moving = true; why('moving:appearance'); }
         if (look.luminance === null) adapting++;
       }
       const debug = window as unknown as {__glassLooks?: Record<string, unknown>; __glassForceLuminance?: number};
@@ -1441,13 +1446,13 @@ export class GlassRenderer {
       const forced = typeof debug.__glassForceLuminance === 'number' ? debug.__glassForceLuminance : null;
       const pid = glass && look ? this.appearances.get(lookId)?.pocket ?? null : null, pocket = pid ? this.pockets.get(pid) ?? null : null, hard = pocket?.style === 'hard';
       const pm = pocket ? pocket.material.advance(now) : null;
-      if (pm?.moving) moving = true;
+      if (pm?.moving) { moving = true; why('moving:pocket-material'); }
       if (trace && glass && look) trace.glasses[glass.id] = {pocket: pid, scheme: look.colorScheme, own: look.luminance, luminance: pm ? pm.luminance : null, fill: pm ? pm.fill : null, forced};
       const entry = glass && look ? this.appearances.get(lookId) ?? null : null, outputs = entry?.outputs ?? null;
       const fallback = pocket ? (() => { const L = this.source.dark() ? 0 : 1; return hard ? L : pocketLuminance(pocket.glass, L, pocket.darkening, this.platform); })() : null;
       const destination = pm ? pm.target ?? fallback : look?.targetLuminance ?? null;
       if (outputs) outputs.response = pm ? this.platform.luminance.outputSpring.pocket : this.platform.luminance.outputSpring.own;
-      if (outputs && outputs.advance(now)) moving = true;
+      if (outputs && outputs.advance(now)) { moving = true; why('moving:material-output'); }
       const adapted = look ? {scheme: look.colorScheme,
         materialComposite: outputs ? look.targetComposite.flatMap((weight, i) => weight ? [{colorScheme: i ? 'dark' as const : 'light' as const, weight}] : []) : look.materialComposite,
         luminance: forced ?? (outputs ? destination ?? null : pm ? pm.luminance ?? look.luminance : look.luminance), outputs: outputs && destination !== null && destination !== undefined ? outputs : null,
@@ -1493,7 +1498,7 @@ export class GlassRenderer {
           if (st.spring) {
             st.spring = advanceFluid(st.spring, (now - st.epoch) / 1000);
             st.w = st.spring.offset[0];
-            if (Math.abs(st.w - target) < 1e-4 && Math.abs(st.spring.velocity[0]) < 1e-3) { st.w = target; st.spring = null; } else moving = true;
+            if (Math.abs(st.w - target) < 1e-4 && Math.abs(st.spring.velocity[0]) < 1e-3) { st.w = target; st.spring = null; } else { moving = true; why('moving:output-width'); }
           }
           w = st.w;
         } else w = look.materialComposite.reduce((a, c) => a + (c.colorScheme === 'dark' ? c.weight : 0), 0);
@@ -1653,14 +1658,14 @@ export class GlassRenderer {
       }
       const trait = this.source.dark() ? 'dark' : 'light', ref = b && st.style !== 'hidden' ? quantizeLuma(lumaNotification(b, 1), this.platform) : undefined;
       const replay = st.replay, darkening = pocketLumaStyle(trait, glass ?? st.glass, lumaC, st, st.velocity, ref, this.platform).darkening;
-      if (!st.replay && st.velocity >= this.platform.pocket.velocityGate) this.invalidate();
+      if (!st.replay && st.velocity >= this.platform.pocket.velocityGate) this.invalidate('invalidate:pocket-velocity');
       st.glass = glass ?? st.glass;
       st.material.retarget([st.style === 'hard' ? luma : pocketLuminance(st.glass, lumaC, darkening, this.platform), st.style === 'hard' || st.glass !== 'light' ? 0 : darkening]);
       const log = ((window as unknown as {__glassPockets?: Record<string, unknown[]>}).__glassPockets ??= {})[pid] ??= [];
       log.push([frame, lumaC, luma, st.replay, darkening]);
       if (Array.isArray(traceLog)) traceLog.push({pocketLuma: pid, at: +performance.now().toFixed(2), frame, lumaC, luma, latch: st.replay, darkening, ref: ref ?? null, vel: +st.velocity.toFixed(4)});
       if (log.length > 64) log.splice(0, log.length - 64);
-      if (changed || replay !== st.replay || darkening !== st.darkening) { st.darkening = darkening; this.invalidate(); }
+      if (changed || replay !== st.replay || darkening !== st.darkening) { st.darkening = darkening; this.invalidate('invalidate:pocket-change'); }
     });
 
     const LEAD = 100;
@@ -1706,6 +1711,6 @@ export class GlassRenderer {
     this.stats.frames++;
     if (this.stats.frames === 1) this.source.drawn?.();
     (window as unknown as {__glass: FrameStats}).__glass = this.stats;
-    if (moving) requestFrame(this.canvas);
+    if (moving) { why('moving:requested-next-frame'); requestFrame(this.canvas); }
   }
 }
