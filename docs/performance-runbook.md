@@ -148,6 +148,7 @@ Open the local URL printed by Vite, set the frames/DPR/glass count, enter the th
 Diagnostic for "why is the renderer drawing?" Off by default; it only increments counters and never changes rendering.
 
 - Enable: `?glassReasons=1` (read `__glassReasonsReport()` in the console) or `?glassReasons=overlay` (on-screen readout; tap to copy the report as JSON and reset). Persist with `localStorage['liquid-gpu:glassReasons']`.
-- Keys: `moving:*` (why the renderer asked for another frame), `invalidate:*` (who asked for a draw), `paint:*` (browser paint events and whether they led to a draw), `ticker:*` and `frame:tick` (scheduler), `render` (actual draws).
-- Use: open the Dashboard, leave it untouched for 10 s, tap the overlay, and keep the JSON with the device/browser/OS. A key near the idle draw rate (about 30/s) is the lead cause; `paint:browser-changed` high with no `moving:*` points at DOM/CSS changes inside the canvas.
+- Keys: `moving:*` (why the renderer asked for another frame), `invalidate:*` (who asked for a draw), `paint:*` (browser paint events and whether they led to a draw), `ticker:*` and `frame:tick` (scheduler), `render` (actual draws), `el:<tag>.<classes>` (which elements the browser reported as changed on each paint event).
+- The report JSON carries a `build` tag (currently `reasons-3`) and the overlay title shows `r3`; check both before trusting a run, since a cached older build produces reports without `el:` keys.
+- Use: open the Dashboard, wait for load to finish, tap the overlay once to reset, leave it untouched for 30 s, then tap again and keep the JSON with the device/browser/OS. A key near the idle draw rate (about 30/s) is the lead cause; `paint:browser-changed` high with no `moving:*` points at DOM/CSS changes inside the canvas, and the `el:` keys name the elements.
 - Status: compiled and unit-tested only; not yet exercised in a real browser.
