@@ -444,7 +444,11 @@ export class GlassRenderer {
       const changed0 = (e as PaintEvent).changedElements ?? [], dpr = window.devicePixelRatio || 1;
       why('paint:event');
       // Name the elements the browser says changed, so idle redraws can be attributed to a culprit.
+<<<<<<< HEAD
       if (reasonsOn) for (const el of changed0) why('el:' + el.tagName.toLowerCase() + '.' + (el.getAttribute('class') ?? '').trim().split(/\s+/).slice(0, 3).join('.').slice(0, 48));
+=======
+      for (const el of changed0) { const cls = typeof el.className === 'string' ? el.className.trim().split(/\s+/).filter(Boolean).slice(0, 2).join('.') : ''; why(`el:${el.tagName.toLowerCase()}${cls ? '.' + cls : ''}`); }
+>>>>>>> 54ed769 (Add el: element counters and reasons-3 build tag to frame attribution)
       if (!changed0.length && !this.asked && canvas.width === Math.max(1, Math.round(canvas.clientWidth * dpr)) && canvas.height === Math.max(1, Math.round(canvas.clientHeight * dpr))) { why('paint:skipped'); return; }
       if (changed0.length) why('paint:browser-changed'); else if (this.asked) why('paint:asked-only'); else why('paint:resize');
       if (!this.near && this.drawn) { for (const el of changed0) this.missed.add(el); this.asked = true; return; }
