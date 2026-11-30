@@ -15,3 +15,6 @@ _site/
 
 # Local input archives and extracted review copies
 /google_drive/
+
+# local patch files
+*.patch
