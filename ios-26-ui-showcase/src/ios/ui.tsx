@@ -92,7 +92,7 @@ export function StatusBar() {
 export function Meter({value, tint}: {value: number; tint: SystemTint}) {
   return (
     <span className="block h-1.5 w-full overflow-hidden rounded-full bg-(--ios-fill-2)">
-      <span className="block h-full rounded-full transition-[width] duration-700 ease-out" style={{width: `${Math.max(2, Math.min(100, value))}%`, background: `var(--lg-${tint})`}} />
+      <span className="block h-full rounded-full transition-[width] duration-[250ms] ease-out" style={{width: `${Math.max(2, Math.min(100, value))}%`, background: `var(--lg-${tint})`}} />
     </span>
   );
 }
