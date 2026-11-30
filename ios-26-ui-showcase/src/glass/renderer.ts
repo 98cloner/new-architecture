@@ -1655,7 +1655,11 @@ export class GlassRenderer {
     pass(this.ctx.getCurrentTexture().createView(), 'clear', (p) => fullscreen(p, this.pipes.present, [view(t.scene), this.sampler]));
     prof.end(enc);
     this.device.queue.submit([enc.finish()]);
+<<<<<<< HEAD
     this.trackSubmit();
+=======
+    if (reasonsOn) { const ts = performance.now(); this.device.queue.onSubmittedWorkDone().then(() => timeMs('gpuDoneMs', performance.now() - ts), () => {}); }
+>>>>>>> 27209f7 (Upgrade frame attribution to reasons-5: add gpuDoneMs GPU-completion timing)
     prof.submitted();
     this.passes.endFrame();
     this.lens.endFrame();
