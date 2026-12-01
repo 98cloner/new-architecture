@@ -17,10 +17,20 @@ import {FrameProfiler} from './profile';
 import {cacheDevice, type DeviceCache, uniformPool} from './gpuCache';
 import {bbox, SceneWrites} from './sceneWrites';
 import {why, reasonsOn, timeMs} from './frameReasons';
+import {InFlightGate} from './inflight';
 import {addPainter, glassClock, presentationOf, presentedGlass, presentedOffset, requestFrame} from './frame';
 import {createCATransitionBlur, transitionBlurPlan} from './render/transitionBlur.js';
 import {createBackdropGPU, type BackdropSpec} from './backdropGPU';
 import {flattenPath, type Contour} from './path';
+
+const MAX_IN_FLIGHT = (() => {
+  try {
+    const v = Number(new URLSearchParams(location.search).get('glassMaxInFlight'));
+    return Number.isFinite(v) && v >= 1 ? Math.floor(v) : 0;
+  } catch {
+    return 0;
+  }
+})();
 
 interface AppearanceSnapshot {
   colorScheme: 'light' | 'dark';
@@ -438,6 +448,7 @@ export class GlassRenderer {
       if (!changed0.length && !this.asked && canvas.width === Math.max(1, Math.round(canvas.clientWidth * dpr)) && canvas.height === Math.max(1, Math.round(canvas.clientHeight * dpr))) { why('paint:skipped'); return; }
       if (changed0.length) why('paint:browser-changed'); else if (this.asked) why('paint:asked-only'); else why('paint:resize');
       if (!this.near && this.drawn) { for (const el of changed0) this.missed.add(el); this.asked = true; return; }
+      if (this.gate.shouldDefer(performance.now())) { for (const el of changed0) this.missed.add(el); this.asked = true; this.gpuDeferred = true; why('paint:gpu-deferred'); return; }
       this.asked = false;
       try {
         const changed = this.missed.size ? [...this.missed, ...changed0] : changed0;
@@ -572,6 +583,25 @@ export class GlassRenderer {
   private near = true;
   private drawn = false;
   private missed = new Set<Element>();
+  private gate = new InFlightGate(MAX_IN_FLIGHT);
+  private gpuDeferred = false;
+
+  private trackSubmit() {
+    if (!reasonsOn && !this.gate.active) return;
+    const ts = reasonsOn ? performance.now() : 0;
+    this.gate.submitted();
+    const done = () => {
+      if (this.gate.completed() && this.gpuDeferred) {
+        this.gpuDeferred = false;
+        this.invalidate('invalidate:gpu-resume');
+      }
+    };
+    this.device.queue.onSubmittedWorkDone().then(() => {
+      if (reasonsOn) timeMs('gpuDoneMs', performance.now() - ts);
+      done();
+    }, done);
+  }
+
   invalidate(reason = 'invalidate:other') {
     why(reason);
     this.asked = true;
@@ -1624,7 +1654,7 @@ export class GlassRenderer {
     pass(this.ctx.getCurrentTexture().createView(), 'clear', (p) => fullscreen(p, this.pipes.present, [view(t.scene), this.sampler]));
     prof.end(enc);
     this.device.queue.submit([enc.finish()]);
-    if (reasonsOn) { const ts = performance.now(); this.device.queue.onSubmittedWorkDone().then(() => timeMs('gpuDoneMs', performance.now() - ts), () => {}); }
+    this.trackSubmit();
     prof.submitted();
     this.passes.endFrame();
     this.lens.endFrame();
