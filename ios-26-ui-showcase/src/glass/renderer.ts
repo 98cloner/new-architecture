@@ -1624,6 +1624,7 @@ export class GlassRenderer {
     pass(this.ctx.getCurrentTexture().createView(), 'clear', (p) => fullscreen(p, this.pipes.present, [view(t.scene), this.sampler]));
     prof.end(enc);
     this.device.queue.submit([enc.finish()]);
+    if (reasonsOn) { const ts = performance.now(); this.device.queue.onSubmittedWorkDone().then(() => timeMs('gpuDoneMs', performance.now() - ts), () => {}); }
     prof.submitted();
     this.passes.endFrame();
     this.lens.endFrame();

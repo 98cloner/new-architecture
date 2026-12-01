@@ -35,7 +35,7 @@ if (on) {
   /** Counts plus per-second rates since the last reset, sorted by rate. */
   w.__glassReasonsReport = () => {
     const s = Math.max(0.001, (performance.now() - (w.__glassReasonsAt ?? 0)) / 1000), c = w.__glassReasons ?? {};
-    return {build: 'reasons-4', seconds: +s.toFixed(1), timing: summarize(), perSecond: Object.fromEntries(Object.entries(c).sort((a, b) => b[1] - a[1]).map(([k, v]) => [k, +(v / s).toFixed(2)])), counts: {...c}};
+    return {build: 'reasons-5', seconds: +s.toFixed(1), timing: summarize(), perSecond: Object.fromEntries(Object.entries(c).sort((a, b) => b[1] - a[1]).map(([k, v]) => [k, +(v / s).toFixed(2)])), counts: {...c}};
   };
   if (mode === 'overlay') {
     // Lives outside the glass canvas so reading it never triggers a repaint of the content being measured.
@@ -48,8 +48,8 @@ if (on) {
     });
     const tick = () => {
       const r = (w.__glassReasonsReport as () => {seconds: number; perSecond: Record<string, number>})();
-      const t = (r as unknown as {timing: Record<string, {avgMs: number; p95Ms: number}>}).timing, rm = t.renderMs, pg = t.paintGapMs;
-      box.textContent = `glass reasons r4 (${r.seconds}s)  tap: copy+reset\n` + (rm ? `render avg ${rm.avgMs} p95 ${rm.p95Ms} ms; gap avg ${pg?.avgMs} ms\n` : '') + Object.entries(r.perSecond).slice(0, 14).map(([k, v]) => `${v.toFixed(1).padStart(6)}/s ${k}`).join('\n');
+      const t = (r as unknown as {timing: Record<string, {avgMs: number; p95Ms: number}>}).timing, rm = t.renderMs, pg = t.paintGapMs, gd = t.gpuDoneMs;
+      box.textContent = `glass reasons r5 (${r.seconds}s)  tap: copy+reset\n` + (rm ? `render avg ${rm.avgMs} p95 ${rm.p95Ms} ms; gap avg ${pg?.avgMs} ms; gpu done avg ${gd?.avgMs} p95 ${gd?.p95Ms} ms\n` : '') + Object.entries(r.perSecond).slice(0, 14).map(([k, v]) => `${v.toFixed(1).padStart(6)}/s ${k}`).join('\n');
     };
     const attach = () => { document.body.append(box); setInterval(tick, 1000); };
     if (document.body) attach(); else addEventListener('DOMContentLoaded', attach);
