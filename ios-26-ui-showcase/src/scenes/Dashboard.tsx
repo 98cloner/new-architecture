@@ -41,19 +41,19 @@ function RunPage({run}: {run: Run}) {
         <MenuItem icon={<Trash size={22} />} destructive onSelect={() => setAsking(true)}>Delete Run</MenuItem>
       </>} /></ToolbarGroup>
     }>
-      <div className="flex flex-col gap-5 px-4 pb-[120px]">
-        <Card className="flex items-center justify-between p-4">
-          <div className="flex flex-col gap-1">
+      <div className="flex flex-col gap-5 px-4 pb-[120px] relative" data-lg-layer="1 1 0">
+        <Card className="flex items-center justify-between p-4 relative" data-lg-layer="1 1 0">
+          <div className="flex flex-col gap-1 relative" data-lg-layer="1 1 0">
             <span className={cn(type.eyebrow, ink.secondary)}>Status</span>
             <span className={cn(type.title, ink.label)}>{run.status}</span>
           </div>
-          <div className="flex flex-col items-end gap-1">
+          <div className="flex flex-col items-end gap-1 relative" data-lg-layer="1 1 0">
             <Badge tint={STATUS_TINT[run.status]}>{run.duration}</Badge>
             <span className={cn(type.footnote, ink.secondary)}>{run.when}</span>
           </div>
         </Card>
         <Section title="Output" footer="Select part of the log to bring up the edit menu.">
-          <Card className="p-4">
+          <Card className="p-4 relative" data-lg-layer="1 1 0">
             <p ref={text} className={cn('select-text', type.body, ink.label)} onPointerUp={() => requestAnimationFrame(read)}>{run.log}</p>
           </Card>
         </Section>
@@ -63,9 +63,9 @@ function RunPage({run}: {run: Run}) {
           ))}</Group>
         </Section>
         <Section title="Danger Zone">
-          <Card className="flex items-center justify-between p-4">
+          <Card className="flex items-center justify-between p-4 relative" data-lg-layer="1 1 0">
             <span className={cn(type.body, ink.label)}>Delete this run</span>
-            <div ref={anchor}><Button size="small" tint="red" onClick={() => setAsking(true)}>Delete…</Button></div>
+            <div ref={anchor} className="relative" data-lg-layer="1 1 0"><Button size="small" tint="red" onClick={() => setAsking(true)}>Delete…</Button></div>
           </Card>
         </Section>
       </div>
@@ -108,12 +108,12 @@ function DashboardPage({push, active}: {push: (id: string) => void; active: bool
         <MenuItem icon={<Pause size={22} />} onSelect={() => setAsking(true)}>Pause All Runs</MenuItem>
       </>} /></ToolbarGroup>
     </>}>
-      <div className="flex flex-col gap-5 px-4 pb-[200px]">
+      <div className="flex flex-col gap-5 px-4 pb-[200px] relative" data-lg-layer="1 1 0">
         <Fit>{(w) => <Picker options={RANGES.map((r) => ({value: r, label: r}))} selection={range} onChange={setRange} width={w} aria-label="Range" />}</Fit>
 
-        <Card className="flex flex-col gap-3 pt-4">
-          <div className="flex items-start justify-between px-4">
-            <div className="flex flex-col">
+        <Card className="flex flex-col gap-3 pt-4 relative" data-lg-layer="1 1 0">
+          <div className="flex items-start justify-between px-4 relative" data-lg-layer="1 1 0">
+            <div className="flex flex-col relative" data-lg-layer="1 1 0">
               <span className={cn(type.callout, ink.secondary)}>Requests per second</span>
               <span className={cn('text-[34px]/[41px] font-bold tabular-nums', ink.label)}>{m.rps.toLocaleString()}</span>
             </div>
@@ -122,7 +122,7 @@ function DashboardPage({push, active}: {push: (id: string) => void; active: bool
           <Spark line={chart?.line} area={chart?.area} />
         </Card>
 
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-2 gap-3 relative" data-lg-layer="1 1 0">
           <Metric label="CPU" value={String(m.cpu)} unit="%" tint="green" level={m.cpu} onPin={pin} />
           <Metric label="p95 Latency" value={String(m.p95)} unit="ms" tint="orange" level={m.p95 / 3} onPin={pin} />
           <Metric label="Queue" value={String(m.queue)} unit="jobs" tint="indigo" level={m.queue * 2.4} onPin={pin} />
@@ -130,8 +130,8 @@ function DashboardPage({push, active}: {push: (id: string) => void; active: bool
         </div>
 
         <Section title="Quick Actions" footer={pins ? `${pins} metric${pins > 1 ? 's' : ''} pinned. Press and hold a card for more.` : 'Press and hold a metric card for more actions.'}>
-          <Card className="flex flex-wrap items-center justify-center gap-3 p-4">
-            <GlassContainer spacing={8}>
+          <Card className="flex flex-wrap items-center justify-center gap-3 p-4 relative" data-lg-layer="1 1 0">
+            <GlassContainer spacing={8} className="relative" data-lg-layer="1 1 0">
               <Button variant="prominent" icon={<Play size={24} />} glassId="run" onClick={() => setSheet(true)}>New Run</Button>
               <Button glassId="pause" icon={paused ? <Play size={24} /> : <Pause size={24} />} onClick={() => setPaused(!paused)}>{paused ? 'Resume' : 'Pause'}</Button>
               <Button variant="clear" border="circle" icon={<Share size={24} />} aria-label="Share" glassId="share" />
@@ -147,16 +147,16 @@ function DashboardPage({push, active}: {push: (id: string) => void; active: bool
       </div>
 
       <Sheet open={sheet} onOpenChange={setSheet} detents={['medium', 'large']} safeArea={SAFE}>
-        <Pane className="flex flex-col gap-5 px-5 pb-10 pt-6">
+        <Pane className="flex flex-col gap-5 px-5 pb-10 pt-6 relative" data-lg-layer="1 1 0">
           <h3 className={cn(type.title, ink.label)}>New Run</h3>
           <Fit>{(w) => <Picker options={['Staging', 'Production', 'Preview'].map((v) => ({value: v, label: v}))} selection={env} onChange={setEnv} width={w} aria-label="Environment" />}</Fit>
-          <div className="flex flex-col gap-2">
+          <div className="flex flex-col gap-2 relative" data-lg-layer="1 1 0">
             <div className="flex items-center justify-between"><span className={cn(type.body, ink.label)}>Concurrency</span><span className={cn(type.body, ink.secondary)}>{Math.round(1 + load * 15)} workers</span></div>
             <Slider value={load} onChange={setLoad} aria-label="Concurrency" style={{width: '100%'}} />
           </div>
           <div className="flex items-center justify-between"><span className={cn(type.body, ink.label)}>Dry run</span><Toggle checked={dry} onChange={setDry} aria-label="Dry run" /></div>
           <div className="flex items-center justify-between"><span className={cn(type.body, ink.label)}>Notify when finished</span><Toggle checked={notify} onChange={setNotify} aria-label="Notify" /></div>
-          <div className="flex justify-center pt-2"><Button variant="prominent" size="large" onClick={() => setSheet(false)}>Start Run</Button></div>
+          <div className="flex justify-center pt-2 relative" data-lg-layer="1 1 0"><Button variant="prominent" size="large" onClick={() => setSheet(false)}>Start Run</Button></div>
         </Pane>
       </Sheet>
       <Alert open={asking} onOpenChange={setAsking} title="Pause all runs?" message="Running workflows finish their current step, then wait." safeArea={SAFE}

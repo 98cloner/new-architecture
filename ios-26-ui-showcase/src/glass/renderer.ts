@@ -17,7 +17,10 @@ import {FrameProfiler} from './profile';
 import {cacheDevice, type DeviceCache, uniformPool} from './gpuCache';
 import {bbox, SceneWrites} from './sceneWrites';
 import {why, reasonsOn, timeMs} from './frameReasons';
+<<<<<<< HEAD
 import {InFlightGate} from './inflight';
+=======
+>>>>>>> ef0ee79 (Upgrade frame attribution to reasons-4: add renderMs/paintGapMs timing sampler)
 import {addPainter, glassClock, presentationOf, presentedGlass, presentedOffset, requestFrame} from './frame';
 import {createCATransitionBlur, transitionBlurPlan} from './render/transitionBlur.js';
 import {createBackdropGPU, type BackdropSpec} from './backdropGPU';
@@ -444,8 +447,6 @@ export class GlassRenderer {
       const changed0 = (e as PaintEvent).changedElements ?? [], dpr = window.devicePixelRatio || 1;
       why('paint:event');
       // Name the elements the browser says changed, so idle redraws can be attributed to a culprit.
-      if (reasonsOn) for (const el of changed0) why('el:' + el.tagName.toLowerCase() + '.' + (el.getAttribute('class') ?? '').trim().split(/\s+/).slice(0, 3).join('.').slice(0, 48));
-      if (!changed0.length && !this.asked && canvas.width === Math.max(1, Math.round(canvas.clientWidth * dpr)) && canvas.height === Math.max(1, Math.round(canvas.clientHeight * dpr))) { why('paint:skipped'); return; }
       if (changed0.length) why('paint:browser-changed'); else if (this.asked) why('paint:asked-only'); else why('paint:resize');
       if (!this.near && this.drawn) { for (const el of changed0) this.missed.add(el); this.asked = true; return; }
       if (this.gate.shouldDefer(performance.now())) { for (const el of changed0) this.missed.add(el); this.asked = true; this.gpuDeferred = true; why('paint:gpu-deferred'); return; }
@@ -1654,7 +1655,11 @@ export class GlassRenderer {
     pass(this.ctx.getCurrentTexture().createView(), 'clear', (p) => fullscreen(p, this.pipes.present, [view(t.scene), this.sampler]));
     prof.end(enc);
     this.device.queue.submit([enc.finish()]);
+<<<<<<< HEAD
     this.trackSubmit();
+=======
+    if (reasonsOn) { const ts = performance.now(); this.device.queue.onSubmittedWorkDone().then(() => timeMs('gpuDoneMs', performance.now() - ts), () => {}); }
+>>>>>>> 27209f7 (Upgrade frame attribution to reasons-5: add gpuDoneMs GPU-completion timing)
     prof.submitted();
     this.passes.endFrame();
     this.lens.endFrame();
